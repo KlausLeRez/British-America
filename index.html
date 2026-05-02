@@ -1,0 +1,3482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCSE Edexcel History | British America 1713-1783</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        :root {
+            --primary: #1a0a2e;
+            --secondary: #7b2d8e;
+            --accent: #f0c040;
+            --accent2: #e8553d;
+            --accent3: #2d8e6b;
+            --accent4: #3d6de8;
+            --text: #f5f0ff;
+            --text-dark: #1a1a2e;
+            --card-bg: rgba(255,255,255,0.06);
+            --glass: rgba(255,255,255,0.08);
+            --border: rgba(255,255,255,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 20% 50%, rgba(123,45,142,0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 20%, rgba(61,109,232,0.1) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 80%, rgba(45,142,107,0.1) 0%, transparent 50%);
+            animation: bgMove 20s ease-in-out infinite;
+        }
+
+        @keyframes bgMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(2%, -2%) rotate(1deg); }
+            66% { transform: translate(-1%, 1%) rotate(-1deg); }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26,10,46,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 10px 40px;
+            background: rgba(26,10,46,0.95);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .progress-bar-container {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255,255,255,0.05);
+            z-index: 999;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--text);
+            transition: all 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 40px 80px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 650px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .btn-primary {
+            padding: 14px 32px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: var(--text-dark);
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(240,192,64,0.3);
+        }
+
+        .btn-secondary {
+            padding: 14px 32px;
+            background: var(--glass);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.12);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 60px;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 5px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: rgba(255,255,255,0.4);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 40px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: rgba(255,255,255,0.6);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* Timeline Navigation */
+        .timeline-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .timeline-btn {
+            padding: 10px 22px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .timeline-btn.active, .timeline-btn:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--accent4));
+            border-color: transparent;
+        }
+
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 8px 18px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .category-btn .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .category-btn[data-category="colonial"] .dot { background: var(--accent4); }
+        .category-btn[data-category="conflict"] .dot { background: var(--accent2); }
+        .category-btn[data-category="trade"] .dot { background: var(--accent); }
+        .category-btn[data-category="society"] .dot { background: var(--accent3); }
+        .category-btn[data-category="revolution"] .dot { background: #e040c0; }
+        .category-btn[data-category="native"] .dot { background: #c06040; }
+
+        .category-btn.active {
+            background: var(--glass);
+            color: var(--text);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        /* Lesson Cards */
+        .lessons-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .lesson-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+
+        .lesson-card[data-category="colonial"]::before { background: linear-gradient(90deg, var(--accent4), #6da0e8); }
+        .lesson-card[data-category="conflict"]::before { background: linear-gradient(90deg, var(--accent2), #e88053); }
+        .lesson-card[data-category="trade"]::before { background: linear-gradient(90deg, var(--accent), #f0d870); }
+        .lesson-card[data-category="society"]::before { background: linear-gradient(90deg, var(--accent3), #40c090); }
+        .lesson-card[data-category="revolution"]::before { background: linear-gradient(90deg, #e040c0, #f080d0); }
+        .lesson-card[data-category="native"]::before { background: linear-gradient(90deg, #c06040, #d09070); }
+
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.25);
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .lesson-card .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .lesson-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .lesson-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 20px;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .lesson-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .lesson-card .description {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .lesson-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .lesson-tag {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-colonial { background: rgba(61,109,232,0.15); color: #6da0e8; }
+        .tag-conflict { background: rgba(232,85,61,0.15); color: #e88053; }
+        .tag-trade { background: rgba(240,192,64,0.15); color: var(--accent); }
+        .tag-society { background: rgba(45,142,107,0.15); color: #40c090; }
+        .tag-revolution { background: rgba(224,64,192,0.15); color: #f080d0; }
+        .tag-native { background: rgba(192,96,64,0.15); color: #d09070; }
+        .tag-region { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .difficulty {
+            display: flex;
+            gap: 3px;
+        }
+
+        .difficulty span {
+            width: 18px;
+            height: 4px;
+            border-radius: 2px;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .difficulty span.filled { background: var(--accent); }
+
+        .start-btn {
+            padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .start-btn:hover {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: var(--text-dark);
+            border-color: transparent;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Lesson Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 80px 20px 20px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #1e1235;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            max-width: 900px;
+            width: 100%;
+            padding: 50px;
+            position: relative;
+            animation: modalIn 0.4s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: var(--accent2);
+        }
+
+        .modal h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .modal-meta span {
+            padding: 5px 14px;
+            background: var(--glass);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .modal-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin: 25px 0 12px;
+            color: var(--accent);
+        }
+
+        .modal-body p, .modal-body li {
+            color: rgba(255,255,255,0.75);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .modal-body ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .modal-body li {
+            margin-bottom: 6px;
+        }
+
+        .key-term {
+            display: inline-block;
+            padding: 2px 10px;
+            background: rgba(240,192,64,0.12);
+            border-radius: 6px;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .source-box {
+            background: rgba(61,109,232,0.08);
+            border: 1px solid rgba(61,109,232,0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .source-box h4 {
+            color: var(--accent4);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .source-box p {
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .quiz-section {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .quiz-section h3 {
+            color: var(--accent3) !important;
+            margin-top: 0 !important;
+        }
+
+        .quiz-question {
+            margin-bottom: 20px;
+        }
+
+        .quiz-question p {
+            font-weight: 600;
+            color: var(--text) !important;
+            margin-bottom: 10px;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 8px;
+        }
+
+        .quiz-option {
+            padding: 12px 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .quiz-option.correct {
+            background: rgba(45,142,107,0.2);
+            border-color: var(--accent3);
+            color: #40c090;
+        }
+
+        .quiz-option.incorrect {
+            background: rgba(232,85,61,0.2);
+            border-color: var(--accent2);
+            color: #e88053;
+        }
+
+        /* Timeline visual */
+        .timeline-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent4), var(--accent3), var(--accent2), #e040c0);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+            padding-right: calc(50% + 40px);
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+            padding-left: calc(50% + 40px);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--primary);
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.3s;
+        }
+
+        .timeline-content:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.25);
+        }
+
+        .timeline-year {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Region Map */
+        .region-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .region-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .region-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .region-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .region-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .region-card p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .region-colonies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+        }
+
+        .colony-chip {
+            padding: 3px 10px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Search */
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px 14px 50px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            color: var(--text);
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.4);
+            font-size: 1.1rem;
+        }
+
+        /* Progress Tracker */
+        .progress-section {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .progress-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .progress-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .progress-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+
+        .progress-card h4 {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 40px 30px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-text {
+            color: rgba(255,255,255,0.3);
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero-stats { gap: 30px; }
+            .stat-number { font-size: 1.8rem; }
+            section { padding: 60px 20px; }
+            .section-header h2 { font-size: 2rem; }
+            .lessons-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .navbar.menu-open .nav-links {
+                display: flex;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: rgba(26,10,46,0.98);
+                padding: 20px;
+                border-bottom: 1px solid var(--border);
+            }
+            .modal { padding: 30px 20px; }
+            .timeline-line { left: 20px; }
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                padding-left: 50px;
+                padding-right: 0;
+                text-align: left;
+                flex-direction: row;
+            }
+            .timeline-dot { left: 20px; }
+        }
+
+        /* Completed lesson styles */
+        .lesson-card.completed {
+            border-color: rgba(45,142,107,0.3);
+        }
+
+        .lesson-card.completed::after {
+            content: '✓';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 28px;
+            height: 28px;
+            background: var(--accent3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 6px 12px;
+            background: rgba(0,0,0,0.9);
+            border-radius: 8px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            z-index: 100;
+        }
+
+        .exam-tip {
+            background: rgba(240,192,64,0.08);
+            border: 1px solid rgba(240,192,64,0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .exam-tip h4 {
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .exam-tip p {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo" onclick="scrollToSection('hero')">🏛 British America</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#lessons" onclick="closeMenu()">Lessons</a></li>
+            <li><a href="#timeline" onclick="closeMenu()">Timeline</a></li>
+            <li><a href="#regions" onclick="closeMenu()">Regions</a></li>
+            <li><a href="#progress" onclick="closeMenu()">My Progress</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="scrollProgress"></div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">GCSE Edexcel History</div>
+            <h1>The Making &amp; Breaking of <span class="highlight">British America</span></h1>
+            <p>Master the story of Britain's American colonies from the Treaty of Utrecht to the American Revolution. Interactive lessons, source analysis, and exam practice — all in one place.</p>
+            <div class="hero-buttons">
+                <a href="#lessons" class="btn-primary">Start Learning →</a>
+                <a href="#timeline" class="btn-secondary">View Timeline</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">24</div>
+                    <div class="stat-label">Lessons</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">1713–83</div>
+                    <div class="stat-label">Time Period</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Key Themes</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+        </div>
+    </section>
+
+    <!-- Regions Overview -->
+    <section id="regions">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag">Geography</div>
+            <h2>Regions of British America</h2>
+            <p>Explore the different areas of the British Empire in North America and the Caribbean</p>
+        </div>
+        <div class="region-cards">
+            <div class="region-card animate-on-scroll" onclick="filterByRegion('new-england')">
+                <div class="region-icon">🌲</div>
+                <h3>New England</h3>
+                <p>Puritan settlements, trade hubs, and the birthplace of revolution</p>
+                <div class="region-colonies">
+                    <span class="colony-chip">Massachusetts</span>
+                    <span class="colony-chip">Connecticut</span>
+                    <span class="colony-chip">Rhode Island</span>
+                    <span class="colony-chip">New Hampshire</span>
+                </div>
+            </div>
+            <div class="region-card animate-on-scroll" onclick="filterByRegion('middle')">
+                <div class="region-icon">🌾</div>
+                <h3>Middle Colonies</h3>
+                <p>The "bread basket" — diverse, tolerant, and commercially thriving</p>
+                <div class="region-colonies">
+                    <span class="colony-chip">New York</span>
+                    <span class="colony-chip">Pennsylvania</span>
+                    <span class="colony-chip">New Jersey</span>
+                    <span class="colony-chip">Delaware</span>
+                </div>
+            </div>
+            <div class="region-card animate-on-scroll" onclick="filterByRegion('southern')">
+                <div class="region-icon">🏛️</div>
+                <h3>Southern Colonies</h3>
+                <p>Plantation economy, slavery, and the tobacco & rice trades</p>
+                <div class="region-colonies">
+                    <span class="colony-chip">Virginia</span>
+                    <span class="colony-chip">Maryland</span>
+                    <span class="colony-chip">Carolinas</span>
+                    <span class="colony-chip">Georgia</span>
+                </div>
+            </div>
+            <div class="region-card animate-on-scroll" onclick="filterByRegion('caribbean')">
+                <div class="region-icon">🏝️</div>
+                <h3>British Caribbean</h3>
+                <p>Sugar islands, enslaved labour, and the heart of the Atlantic trade</p>
+                <div class="region-colonies">
+                    <span class="colony-chip">Jamaica</span>
+                    <span class="colony-chip">Barbados</span>
+                    <span class="colony-chip">Antigua</span>
+                    <span class="colony-chip">St Kitts</span>
+                </div>
+            </div>
+            <div class="region-card animate-on-scroll" onclick="filterByRegion('frontier')">
+                <div class="region-icon">⛰️</div>
+                <h3>Frontier &amp; Interior</h3>
+                <p>The contested lands beyond the Appalachians — Native American territories</p>
+                <div class="region-colonies">
+                    <span class="colony-chip">Ohio Valley</span>
+                    <span class="colony-chip">Great Lakes</span>
+                    <span class="colony-chip">Appalachians</span>
+                </div>
+            </div>
+            <div class="region-card animate-on-scroll" onclick="filterByRegion('atlantic')">
+                <div class="region-icon">⚓</div>
+                <h3>Atlantic World</h3>
+                <p>Trade routes, the triangular trade, and connections to Britain &amp; Africa</p>
+                <div class="region-colonies">
+                    <span class="colony-chip">Trade Routes</span>
+                    <span class="colony-chip">West Africa</span>
+                    <span class="colony-chip">British Ports</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lessons Section -->
+    <section id="lessons">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag">Core Content</div>
+            <h2>Chronological Lessons</h2>
+            <p>Work through every topic in order — from the Treaty of Utrecht to American independence</p>
+        </div>
+
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search lessons, topics, key terms..." oninput="searchLessons()">
+        </div>
+
+        <!-- Time Period Filters -->
+        <div class="timeline-nav">
+            <button class="timeline-btn active" onclick="filterTimeline('all')">All Periods</button>
+            <button class="timeline-btn" onclick="filterTimeline('1713-1748')">1713–1748</button>
+            <button class="timeline-btn" onclick="filterTimeline('1748-1763')">1748–1763</button>
+            <button class="timeline-btn" onclick="filterTimeline('1763-1770')">1763–1770</button>
+            <button class="timeline-btn" onclick="filterTimeline('1770-1776')">1770–1776</button>
+            <button class="timeline-btn" onclick="filterTimeline('1776-1783')">1776–1783</button>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="category-filters">
+            <button class="category-btn active" data-category="all" onclick="filterCategory('all')">
+                <span class="dot" style="background: white;"></span> All Topics
+            </button>
+            <button class="category-btn" data-category="colonial" onclick="filterCategory('colonial')">
+                <span class="dot"></span> Colonial Life
+            </button>
+            <button class="category-btn" data-category="trade" onclick="filterCategory('trade')">
+                <span class="dot"></span> Trade &amp; Economy
+            </button>
+            <button class="category-btn" data-category="conflict" onclick="filterCategory('conflict')">
+                <span class="dot"></span> Wars &amp; Conflict
+            </button>
+            <button class="category-btn" data-category="society" onclick="filterCategory('society')">
+                <span class="dot"></span> Society &amp; Culture
+            </button>
+            <button class="category-btn" data-category="native" onclick="filterCategory('native')">
+                <span class="dot"></span> Native Americans
+            </button>
+            <button class="category-btn" data-category="revolution" onclick="filterCategory('revolution')">
+                <span class="dot"></span> Revolution
+            </button>
+        </div>
+
+        <!-- Lessons Grid -->
+        <div class="lessons-grid" id="lessonsGrid">
+            <!-- Lesson 1 -->
+            <div class="lesson-card animate-on-scroll" data-category="colonial" data-period="1713-1748" data-region="atlantic" data-lesson="1" onclick="openLesson(1)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 01</span>
+                    <span class="lesson-date">1713</span>
+                </div>
+                <h3>The Treaty of Utrecht &amp; the Shape of British America</h3>
+                <p class="description">How the Treaty of Utrecht (1713) reshaped the balance of power in North America and laid the foundations for British expansion.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-colonial">Colonial</span>
+                    <span class="lesson-tag tag-conflict">Diplomacy</span>
+                    <span class="lesson-tag tag-region">Atlantic World</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 2 -->
+            <div class="lesson-card animate-on-scroll" data-category="colonial" data-period="1713-1748" data-region="new-england,middle,southern" data-lesson="2" onclick="openLesson(2)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 02</span>
+                    <span class="lesson-date">1713–1740s</span>
+                </div>
+                <h3>The Thirteen Colonies: Government &amp; Self-Rule</h3>
+                <p class="description">Understand the three types of colonial government (royal, proprietary, charter) and how colonists developed traditions of self-governance through assemblies.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-colonial">Colonial Life</span>
+                    <span class="lesson-tag tag-region">All Colonies</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 3 -->
+            <div class="lesson-card animate-on-scroll" data-category="trade" data-period="1713-1748" data-region="atlantic,caribbean" data-lesson="3" onclick="openLesson(3)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 03</span>
+                    <span class="lesson-date">1713–1750s</span>
+                </div>
+                <h3>The Triangular Trade &amp; Mercantilism</h3>
+                <p class="description">Explore Britain's mercantilist system, the Navigation Acts, and the triangular trade linking Britain, West Africa, and the Americas.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-trade">Trade</span>
+                    <span class="lesson-tag tag-region">Atlantic World</span>
+                    <span class="lesson-tag tag-region">Caribbean</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 4 -->
+            <div class="lesson-card animate-on-scroll" data-category="trade" data-period="1713-1748" data-region="caribbean,southern" data-lesson="4" onclick="openLesson(4)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 04</span>
+                    <span class="lesson-date">1713–1770s</span>
+                </div>
+                <h3>Slavery &amp; the Plantation Economy</h3>
+                <p class="description">The Middle Passage, plantation life in the Caribbean and Southern colonies, resistance, and the economic dependence on enslaved labour.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-trade">Economy</span>
+                    <span class="lesson-tag tag-society">Society</span>
+                    <span class="lesson-tag tag-region">Caribbean</span>
+                    <span class="lesson-tag tag-region">Southern</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 5 -->
+            <div class="lesson-card animate-on-scroll" data-category="society" data-period="1713-1748" data-region="new-england,middle,southern" data-lesson="5" onclick="openLesson(5)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 05</span>
+                    <span class="lesson-date">1713–1750s</span>
+                </div>
+                <h3>Colonial Society: Life in the Thirteen Colonies</h3>
+                <p class="description">Daily life, social hierarchy, religion, education, and the differences between New England, the Middle Colonies, and the South.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-society">Society</span>
+                    <span class="lesson-tag tag-region">All Regions</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 6 -->
+            <div class="lesson-card animate-on-scroll" data-category="society" data-period="1713-1748" data-region="new-england,middle,southern" data-lesson="6" onclick="openLesson(6)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 06</span>
+                    <span class="lesson-date">1730s–1740s</span>
+                </div>
+                <h3>The Great Awakening</h3>
+                <p class="description">How the evangelical revival movement transformed colonial religion, challenged authority, and planted seeds of revolutionary thinking.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-society">Culture</span>
+                    <span class="lesson-tag tag-region">All Colonies</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 7 -->
+            <div class="lesson-card animate-on-scroll" data-category="native" data-period="1713-1748" data-region="frontier" data-lesson="7" onclick="openLesson(7)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 07</span>
+                    <span class="lesson-date">1713–1750s</span>
+                </div>
+                <h3>Native Americans &amp; the Colonial Frontier</h3>
+                <p class="description">Relations between colonists and Native peoples — trade, alliances, conflict, and the pressure of westward expansion on indigenous lands.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-native">Native Americans</span>
+                    <span class="lesson-tag tag-region">Frontier</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 8 -->
+            <div class="lesson-card animate-on-scroll" data-category="conflict" data-period="1713-1748" data-region="frontier,new-england" data-lesson="8" onclick="openLesson(8)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 08</span>
+                    <span class="lesson-date">1744–1748</span>
+                </div>
+                <h3>King George's War</h3>
+                <p class="description">The North American theatre of the War of Austrian Succession — the siege of Louisbourg and growing colonial military confidence.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-conflict">War</span>
+                    <span class="lesson-tag tag-region">New England</span>
+                    <span class="lesson-tag tag-region">Frontier</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 9 -->
+            <div class="lesson-card animate-on-scroll" data-category="conflict" data-period="1748-1763" data-region="frontier" data-lesson="9" onclick="openLesson(9)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 09</span>
+                    <span class="lesson-date">1754–1763</span>
+                </div>
+                <h3>The French &amp; Indian War: Causes &amp; Early Battles</h3>
+                <p class="description">The struggle for the Ohio Valley, Washington at Fort Necessity, Braddock's defeat, and why France and Britain went to war in America.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-conflict">War</span>
+                    <span class="lesson-tag tag-native">Native Alliances</span>
+                    <span class="lesson-tag tag-region">Frontier</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 10 -->
+            <div class="lesson-card animate-on-scroll" data-category="conflict" data-period="1748-1763" data-region="frontier,atlantic" data-lesson="10" onclick="openLesson(10)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 10</span>
+                    <span class="lesson-date">1756–1763</span>
+                </div>
+                <h3>The Seven Years' War &amp; British Victory</h3>
+                <p class="description">Pitt's strategy, the fall of Quebec, the Treaty of Paris (1763), and how Britain became the dominant power in North America.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-conflict">War</span>
+                    <span class="lesson-tag tag-colonial">Empire</span>
+                    <span class="lesson-tag tag-region">Atlantic World</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 11 -->
+            <div class="lesson-card animate-on-scroll" data-category="native" data-period="1748-1763" data-region="frontier" data-lesson="11" onclick="openLesson(11)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 11</span>
+                    <span class="lesson-date">1763</span>
+                </div>
+                <h3>Pontiac's War &amp; the Proclamation Line</h3>
+                <p class="description">Native resistance after the French defeat, Pontiac's Rebellion, and the Royal Proclamation of 1763 that banned colonial settlement beyond the Appalachians.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-native">Native Americans</span>
+                    <span class="lesson-tag tag-conflict">Conflict</span>
+                    <span class="lesson-tag tag-region">Frontier</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 12 -->
+            <div class="lesson-card animate-on-scroll" data-category="revolution" data-period="1763-1770" data-region="new-england,atlantic" data-lesson="12" onclick="openLesson(12)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 12</span>
+                    <span class="lesson-date">1764–1765</span>
+                </div>
+                <h3>The Sugar Act &amp; Stamp Act Crisis</h3>
+                <p class="description">"No taxation without representation!" — How British attempts to raise revenue sparked outrage, protests, and the first organised colonial resistance.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-revolution">Revolution</span>
+                    <span class="lesson-tag tag-trade">Taxation</span>
+                    <span class="lesson-tag tag-region">All Colonies</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 13 -->
+            <div class="lesson-card animate-on-scroll" data-category="revolution" data-period="1763-1770" data-region="new-england,middle,southern" data-lesson="13" onclick="openLesson(13)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 13</span>
+                    <span class="lesson-date">1765–1766</span>
+                </div>
+                <h3>Sons of Liberty &amp; Colonial Protest</h3>
+                <p class="description">The emergence of organised resistance — the Sons of Liberty, Stamp Act Congress, boycotts, and why Britain backed down with the Declaratory Act.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-revolution">Revolution</span>
+                    <span class="lesson-tag tag-society">Protest</span>
+                    <span class="lesson-tag tag-region">All Colonies</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 14 -->
+            <div class="lesson-card animate-on-scroll" data-category="revolution" data-period="1763-1770" data-region="new-england,atlantic" data-lesson="14" onclick="openLesson(14)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 14</span>
+                    <span class="lesson-date">1767–1770</span>
+                </div>
+                <h3>The Townshend Acts &amp; Growing Tensions</h3>
+                <p class="description">New taxes on glass, lead, paint, paper, and tea — the colonial response, non-importation agreements, and British troops sent to Boston.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-revolution">Revolution</span>
+                    <span class="lesson-tag tag-trade">Taxation</span>
+                    <span class="lesson-tag tag-region">New England</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 15 -->
+            <div class="lesson-card animate-on-scroll" data-category="revolution" data-period="1770-1776" data-region="new-england" data-lesson="15" onclick="openLesson(15)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 15</span>
+                    <span class="lesson-date">1770</span>
+                </div>
+                <h3>The Boston Massacre</h3>
+                <p class="description">Five colonists killed by British soldiers — propaganda, Paul Revere's engraving, and how the event was used to fuel anti-British sentiment.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-revolution">Revolution</span>
+                    <span class="lesson-tag tag-conflict">Violence</span>
+                    <span class="lesson-tag tag-region">New England</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 16 -->
+            <div class="lesson-card animate-on-scroll" data-category="revolution" data-period="1770-1776" data-region="new-england" data-lesson="16" onclick="openLesson(16)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 16</span>
+                    <span class="lesson-date">1773</span>
+                </div>
+                <h3>The Boston Tea Party</h3>
+                <p class="description">The Tea Act, the East India Company, and the dramatic protest that changed everything — 342 chests of tea dumped into Boston Harbor.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-revolution">Revolution</span>
+                    <span class="lesson-tag tag-trade">Trade</span>
+                    <span class="lesson-tag tag-region">New England</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 17 -->
+            <div class="lesson-card animate-on-scroll" data-category="revolution" data-period="1770-1776" data-region="new-england,middle,southern" data-lesson="17" onclick="openLesson(17)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 17</span>
+                    <span class="lesson-date">1774</span>
+                </div>
+                <h3>The Intolerable Acts &amp; First Continental Congress</h3>
+                <p class="description">Britain's punitive response to the Tea Party, the closure of Boston port, and how the colonies united at the First Continental Congress in Philadelphia.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-revolution">Revolution</span>
+                    <span class="lesson-tag tag-colonial">Politics</span>
+                    <span class="lesson-tag tag-region">All Colonies</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 18 -->
+            <div class="lesson-card animate-on-scroll" data-category="conflict" data-period="1770-1776" data-region="new-england" data-lesson="18" onclick="openLesson(18)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 18</span>
+                    <span class="lesson-date">April 1775</span>
+                </div>
+                <h3>Lexington &amp; Concord: The Shot Heard Round the World</h3>
+                <p class="description">The first military engagements of the American Revolution — Paul Revere's ride, the minutemen, and the beginning of armed conflict.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-conflict">War</span>
+                    <span class="lesson-tag tag-revolution">Revolution</span>
+                    <span class="lesson-tag tag-region">New England</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 19 -->
+            <div class="lesson-card animate-on-scroll" data-category="revolution" data-period="1770-1776" data-region="middle" data-lesson="19" onclick="openLesson(19)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 19</span>
+                    <span class="lesson-date">1775–1776</span>
+                </div>
+                <h3>Common Sense &amp; the Road to Independence</h3>
+                <p class="description">Thomas Paine's revolutionary pamphlet, the Second Continental Congress, George Washington as Commander-in-Chief, and the growing call for independence.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-revolution">Revolution</span>
+                    <span class="lesson-tag tag-society">Ideas</span>
+                    <span class="lesson-tag tag-region">All Colonies</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 20 -->
+            <div class="lesson-card animate-on-scroll" data-category="revolution" data-period="1776-1783" data-region="middle" data-lesson="20" onclick="openLesson(20)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 20</span>
+                    <span class="lesson-date">July 1776</span>
+                </div>
+                <h3>The Declaration of Independence</h3>
+                <p class="description">Thomas Jefferson's masterpiece — "life, liberty, and the pursuit of happiness." Analyse the document, its Enlightenment influences, and its contradictions.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-revolution">Revolution</span>
+                    <span class="lesson-tag tag-society">Ideas</span>
+                    <span class="lesson-tag tag-region">Philadelphia</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 21 -->
+            <div class="lesson-card animate-on-scroll" data-category="conflict" data-period="1776-1783" data-region="new-england,middle,southern" data-lesson="21" onclick="openLesson(21)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 21</span>
+                    <span class="lesson-date">1776–1781</span>
+                </div>
+                <h3>The War of Independence: Key Battles &amp; Turning Points</h3>
+                <p class="description">From Bunker Hill to Saratoga to Yorktown — the military struggle, Washington's leadership, Valley Forge, and French intervention.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-conflict">War</span>
+                    <span class="lesson-tag tag-revolution">Revolution</span>
+                    <span class="lesson-tag tag-region">Multiple</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 22 -->
+            <div class="lesson-card animate-on-scroll" data-category="society" data-period="1776-1783" data-region="new-england,middle,southern" data-lesson="22" onclick="openLesson(22)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 22</span>
+                    <span class="lesson-date">1775–1783</span>
+                </div>
+                <h3>Loyalists, Patriots, and the Divided Colonies</h3>
+                <p class="description">Not everyone supported independence — explore the experiences of Loyalists, African Americans, women, and Native Americans during the Revolution.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-society">Society</span>
+                    <span class="lesson-tag tag-revolution">Revolution</span>
+                    <span class="lesson-tag tag-region">All Colonies</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 23 -->
+            <div class="lesson-card animate-on-scroll" data-category="revolution" data-period="1776-1783" data-region="atlantic" data-lesson="23" onclick="openLesson(23)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 23</span>
+                    <span class="lesson-date">1783</span>
+                </div>
+                <h3>The Treaty of Paris &amp; the Birth of a Nation</h3>
+                <p class="description">The peace settlement of 1783 — British recognition of American independence, territorial changes, and the consequences for the British Empire.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-revolution">Revolution</span>
+                    <span class="lesson-tag tag-colonial">Empire</span>
+                    <span class="lesson-tag tag-region">Atlantic World</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+
+            <!-- Lesson 24 -->
+            <div class="lesson-card animate-on-scroll" data-category="colonial" data-period="1776-1783" data-region="atlantic,caribbean" data-lesson="24" onclick="openLesson(24)">
+                <div class="card-top">
+                    <span class="lesson-number">LESSON 24</span>
+                    <span class="lesson-date">1783 &amp; beyond</span>
+                </div>
+                <h3>Legacy: The Impact on Britain &amp; the Wider Empire</h3>
+                <p class="description">How did losing America reshape the British Empire? Impact on the Caribbean, Canada, India, and Britain's approach to imperial rule going forward.</p>
+                <div class="lesson-tags">
+                    <span class="lesson-tag tag-colonial">Empire</span>
+                    <span class="lesson-tag tag-trade">Economy</span>
+                    <span class="lesson-tag tag-region">Global</span>
+                </div>
+                <div class="card-footer">
+                    <div class="difficulty"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span></div>
+                    <button class="start-btn">Start →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" style="background: rgba(0,0,0,0.2);">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag">Chronology</div>
+            <h2>Key Events Timeline</h2>
+            <p>A visual overview of the major events from 1713 to 1783</p>
+        </div>
+        <div class="timeline-section">
+            <div class="timeline-line"></div>
+
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-dot" style="background: var(--accent4);"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1713</div>
+                    <h4>Treaty of Utrecht</h4>
+                    <p>Britain gains Nova Scotia, Newfoundland, and Hudson Bay from France. The Asiento contract grants Britain the right to sell enslaved people to Spanish colonies.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-dot" style="background: var(--accent3);"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1730s–1740s</div>
+                    <h4>The Great Awakening</h4>
+                    <p>A wave of evangelical revival sweeps the colonies, challenging established churches and encouraging ideas about individual rights and equality.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-dot" style="background: var(--accent2);"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1754–1763</div>
+                    <h4>French &amp; Indian War</h4>
+                    <p>Britain and France battle for control of North America. Britain wins but is left with massive war debts — leading directly to colonial taxation.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-dot" style="background: #c06040;"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1763</div>
+                    <h4>Pontiac's War &amp; Proclamation Line</h4>
+                    <p>Native American resistance leads Britain to ban colonial settlement west of the Appalachians — infuriating land-hungry colonists.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-dot" style="background: var(--accent);"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1765</div>
+                    <h4>Stamp Act</h4>
+                    <p>The first direct tax on the colonies. "No taxation without representation" becomes the rallying cry. Violent protests force repeal in 1766.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-dot" style="background: var(--accent2);"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1770</div>
+                    <h4>Boston Massacre</h4>
+                    <p>British soldiers kill five colonists. Paul Revere's propaganda engraving turns the event into a powerful symbol of British tyranny.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-dot" style="background: var(--accent);"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1773</div>
+                    <h4>Boston Tea Party</h4>
+                    <p>Colonists disguised as Mohawk Indians dump 342 chests of East India Company tea into Boston Harbor in protest against the Tea Act.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-dot" style="background: #e040c0;"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1774</div>
+                    <h4>Intolerable Acts &amp; First Continental Congress</h4>
+                    <p>Britain punishes Massachusetts. Twelve colonies unite at the First Continental Congress in Philadelphia to coordinate resistance.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-dot" style="background: var(--accent2);"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">April 1775</div>
+                    <h4>Lexington &amp; Concord</h4>
+                    <p>"The shot heard round the world" — the first battles of the American Revolution. The war begins.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-dot" style="background: #e040c0;"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">July 1776</div>
+                    <h4>Declaration of Independence</h4>
+                    <p>The thirteen colonies formally declare independence from Britain. Thomas Jefferson writes of "life, liberty, and the pursuit of happiness."</p>
+                </div>
+            </div>
+
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-dot" style="background: var(--accent3);"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1777</div>
+                    <h4>Battle of Saratoga</h4>
+                    <p>The turning point — American victory convinces France to enter the war as an ally, providing crucial military and financial support.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-dot" style="background: var(--accent3);"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1781</div>
+                    <h4>Battle of Yorktown</h4>
+                    <p>Washington and French forces trap Cornwallis. The British surrender effectively ends the war.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-dot" style="background: var(--accent4);"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1783</div>
+                    <h4>Treaty of Paris</h4>
+                    <p>Britain formally recognises American independence. The United States of America is born. Britain's first empire has fallen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section id="progress">
+        <div class="section-header animate-on-scroll">
+            <div class="section-tag">Track Your Learning</div>
+            <h2>My Progress</h2>
+            <p>Keep track of which lessons you've completed</p>
+        </div>
+        <div class="progress-section">
+            <div class="progress-overview">
+                <div class="progress-card animate-on-scroll">
+                    <div class="progress-circle" style="background: rgba(61,109,232,0.15); color: var(--accent4);" id="completedCount">0</div>
+                    <h4>Lessons Completed</h4>
+                </div>
+                <div class="progress-card animate-on-scroll">
+                    <div class="progress-circle" style="background: rgba(240,192,64,0.15); color: var(--accent);" id="remainingCount">24</div>
+                    <h4>Remaining</h4>
+                </div>
+                <div class="progress-card animate-on-scroll">
+                    <div class="progress-circle" style="background: rgba(45,142,107,0.15); color: var(--accent3);" id="percentComplete">0%</div>
+                    <h4>Complete</h4>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <button class="btn-secondary" onclick="resetProgress()" style="font-family: 'Inter', sans-serif;">Reset Progress</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="#hero">Home</a>
+            <a href="#lessons">Lessons</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#regions">Regions</a>
+            <a href="https://qualifications.pearson.com" target="_blank">Edexcel Specification</a>
+        </div>
+        <p class="footer-text">Built for GCSE Edexcel History students · British America 1713–1783 · Not affiliated with Pearson Edexcel</p>
+    </footer>
+
+    <!-- Lesson Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeLesson(event)">
+        <div class="modal" id="modalContent" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeLesson()">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // Lesson content database
+        const lessonData = {
+            1: {
+                title: "The Treaty of Utrecht & the Shape of British America",
+                period: "1713",
+                region: "Atlantic World",
+                category: "Colonial Foundations",
+                content: `
+                    <h3>Background: The War of the Spanish Succession (1701–1714)</h3>
+                    <p>The Treaty of Utrecht ended a long European conflict. Britain emerged as a major colonial power with significant territorial gains in North America.</p>
+                    
+                    <h3>What Did Britain Gain?</h3>
+                    <ul>
+                        <li><strong>Nova Scotia (Acadia)</strong> — taken from France, giving Britain control of the approach to the St Lawrence River</li>
+                        <li><strong>Newfoundland</strong> — vital for the cod fishing industry</li>
+                        <li><strong>Hudson Bay Territory</strong> — access to the lucrative fur trade</li>
+                        <li><strong>The Asiento</strong> — a 30-year contract allowing Britain to sell enslaved Africans to Spanish colonies (4,800 per year)</li>
+                        <li><strong>Gibraltar & Minorca</strong> — Mediterranean naval bases</li>
+                    </ul>
+
+                    <h3>Why Did This Matter?</h3>
+                    <ul>
+                        <li>France was weakened but <strong>not removed</strong> from North America — they still held Canada, Louisiana, and the Ohio Valley</li>
+                        <li>Britain's 13 colonies were now <strong>hemmed in</strong> between the Atlantic coast and French/Spanish territories</li>
+                        <li>The Asiento made Britain a <strong>major player in the transatlantic slave trade</strong></li>
+                        <li>The treaty set up the <strong>rivalry with France</strong> that would dominate the next 50 years</li>
+                    </ul>
+
+                    <div class="source-box">
+                        <h4>📜 Key Source</h4>
+                        <p>"The said King of Spain does hereby... grant to the British Company the contract for introducing negroes into several parts of the dominions of His Catholic Majesty... for the space of thirty years." — Treaty of Utrecht, Asiento Clause, 1713</p>
+                    </div>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>The Treaty of Utrecht is a great starting point for 'explain' questions about the causes of Anglo-French rivalry. Remember: the treaty didn't solve the conflict — it simply paused it while giving Britain confidence to expand.</p>
+                    </div>
+
+                    <h3>Key Terms</h3>
+                    <ul>
+                        <li><span class="key-term">Mercantilism</span> — The economic theory that colonies exist to benefit the mother country</li>
+                        <li><span class="key-term">Asiento</span> — The contract to supply enslaved Africans to Spanish America</li>
+                        <li><span class="key-term">Balance of Power</span> — The idea that no single European nation should dominate</li>
+                    </ul>
+                `,
+                quiz: [
+                    {
+                        question: "What territory did Britain gain from France at the Treaty of Utrecht?",
+                        options: ["Louisiana", "Nova Scotia", "Quebec", "Florida"],
+                        correct: 1
+                    },
+                    {
+                        question: "What was the Asiento?",
+                        options: ["A peace agreement with Native Americans", "A contract to sell enslaved people to Spanish colonies", "A tax on colonial imports", "A trade agreement with France"],
+                        correct: 1
+                    },
+                    {
+                        question: "Why was the Treaty of Utrecht significant for future conflict?",
+                        options: ["It gave France all of Canada", "It removed Spain from the Americas", "It left France still powerful in North America, setting up future rivalry", "It ended all colonial competition"],
+                        correct: 2
+                    }
+                ]
+            },
+            2: {
+                title: "The Thirteen Colonies: Government & Self-Rule",
+                period: "1713–1740s",
+                region: "All Colonies",
+                category: "Colonial Life",
+                content: `
+                    <h3>Three Types of Colonial Government</h3>
+                    <ul>
+                        <li><span class="key-term">Royal Colonies</span> — Governed directly by the Crown through an appointed governor (e.g., Virginia, New York). The King chose the governor and council.</li>
+                        <li><span class="key-term">Proprietary Colonies</span> — Owned by individuals granted a charter by the King (e.g., Pennsylvania, Maryland). The proprietor appointed the governor.</li>
+                        <li><span class="key-term">Charter Colonies</span> — Governed by a charter granting significant self-rule (e.g., Connecticut, Rhode Island). Colonists elected their own governor.</li>
+                    </ul>
+
+                    <h3>How Were Colonies Actually Governed?</h3>
+                    <p>In practice, most colonies had a similar structure:</p>
+                    <ul>
+                        <li><strong>Governor</strong> — represented the King or proprietor; could veto laws</li>
+                        <li><strong>Council</strong> — appointed advisors to the governor (upper house)</li>
+                        <li><strong>Colonial Assembly</strong> — elected by property-owning white men (lower house). This is where the tradition of <strong>self-governance</strong> developed.</li>
+                    </ul>
+
+                    <h3>Salutary Neglect</h3>
+                    <p>For much of the early 18th century, Britain practiced <span class="key-term">salutary neglect</span> — they largely left the colonies alone to govern themselves, as long as trade continued to flow. This meant colonists got used to making their own decisions.</p>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>Understanding salutary neglect is CRUCIAL. When Britain later tried to tighten control after 1763, colonists felt their rights were being taken away — but from Britain's perspective, they were simply enforcing rules that had always existed.</p>
+                    </div>
+
+                    <h3>Why Does This Matter?</h3>
+                    <ul>
+                        <li>Colonists developed a <strong>strong tradition of self-governance</strong> through their assemblies</li>
+                        <li>They came to see taxation and law-making as <strong>their right</strong>, not Parliament's</li>
+                        <li>When Britain tried to change this after 1763, it caused enormous resentment</li>
+                        <li>The phrase <strong>"no taxation without representation"</strong> grew directly from these traditions</li>
+                    </ul>
+                `,
+                quiz: [
+                    {
+                        question: "What was 'salutary neglect'?",
+                        options: ["Britain taxing the colonies heavily", "Britain leaving the colonies largely to govern themselves", "The colonies ignoring British laws", "A military policy"],
+                        correct: 1
+                    },
+                    {
+                        question: "Which type of colony had the most self-governance?",
+                        options: ["Royal colonies", "Proprietary colonies", "Charter colonies", "Crown colonies"],
+                        correct: 2
+                    }
+                ]
+            },
+            3: {
+                title: "The Triangular Trade & Mercantilism",
+                period: "1713–1750s",
+                region: "Atlantic World / Caribbean",
+                category: "Trade & Economy",
+                content: `
+                    <h3>What Was Mercantilism?</h3>
+                    <p><span class="key-term">Mercantilism</span> was the economic theory that guided British colonial policy. The key ideas were:</p>
+                    <ul>
+                        <li>A nation's wealth is measured by its gold and silver reserves</li>
+                        <li>Colonies exist to <strong>benefit the mother country</strong> — they provide raw materials and buy manufactured goods</li>
+                        <li>Trade should create a <strong>favourable balance</strong> — export more than you import</li>
+                        <li>Colonial trade must be <strong>controlled</strong> through laws</li>
+                    </ul>
+
+                    <h3>The Navigation Acts</h3>
+                    <ul>
+                        <li>First passed in 1651, updated regularly — they controlled colonial trade</li>
+                        <li><strong>Enumerated goods</strong> (tobacco, sugar, cotton, indigo) could ONLY be shipped to Britain or other British colonies</li>
+                        <li>European goods going to the colonies had to pass through British ports first (paying duties)</li>
+                        <li>Only British or colonial ships could carry trade</li>
+                    </ul>
+
+                    <h3>The Triangular Trade</h3>
+                    <p>A three-legged trade route across the Atlantic:</p>
+                    <ul>
+                        <li><strong>Leg 1: Britain → West Africa</strong> — Manufactured goods (guns, textiles, metalware) traded for enslaved Africans</li>
+                        <li><strong>Leg 2: West Africa → Americas</strong> — The <span class="key-term">Middle Passage</span>. Enslaved people transported in horrific conditions to the Caribbean and American colonies</li>
+                        <li><strong>Leg 3: Americas → Britain</strong> — Raw materials (sugar, tobacco, cotton, rum) shipped back to Britain for processing</li>
+                    </ul>
+
+                    <div class="source-box">
+                        <h4>📜 Key Figure</h4>
+                        <p>By the 1750s, the British Caribbean sugar islands were considered MORE valuable than all thirteen mainland colonies combined. Jamaica alone produced more revenue for Britain than all of New England.</p>
+                    </div>
+
+                    <h3>Smuggling &amp; Resistance</h3>
+                    <p>Many colonists resented the Navigation Acts and engaged in widespread <strong>smuggling</strong>. Under salutary neglect, enforcement was lax. Colonial merchants traded illegally with French and Dutch Caribbean islands for cheaper sugar and molasses.</p>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>When answering questions about why colonists resisted British taxes after 1763, always link back to mercantilism. Colonists already felt the system was unfair — new taxes on top of trade restrictions felt like exploitation.</p>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "What were 'enumerated goods'?",
+                        options: ["Goods that could be freely traded anywhere", "Colonial products that could only be shipped to Britain", "Manufactured goods from France", "Goods exempt from tax"],
+                        correct: 1
+                    },
+                    {
+                        question: "What was the Middle Passage?",
+                        options: ["The trade route from Britain to Africa", "The journey of enslaved people from Africa to the Americas", "A path through the Appalachian Mountains", "A British naval route"],
+                        correct: 1
+                    }
+                ]
+            },
+            4: {
+                title: "Slavery & the Plantation Economy",
+                period: "1713–1770s",
+                region: "Caribbean / Southern Colonies",
+                category: "Trade & Society",
+                content: `
+                    <h3>The Scale of the Slave Trade</h3>
+                    <ul>
+                        <li>Between 1700 and 1780, British ships transported approximately <strong>2.5 million</strong> enslaved Africans across the Atlantic</li>
+                        <li>Most went to the <strong>Caribbean sugar islands</strong> (especially Jamaica and Barbados)</li>
+                        <li>Around <strong>300,000–400,000</strong> were taken to the mainland colonies</li>
+                        <li>By 1750, enslaved people made up <strong>40% of Virginia's population</strong> and <strong>over 80%</strong> of Jamaica's</li>
+                    </ul>
+
+                    <h3>The Middle Passage</h3>
+                    <p>The horrific journey from West Africa to the Americas:</p>
+                    <ul>
+                        <li>Lasted 6–12 weeks in appalling conditions</li>
+                        <li>Enslaved people were chained below deck in spaces barely 18 inches high</li>
+                        <li>Disease, dehydration, and violence killed an estimated <strong>15-20%</strong> of those transported</li>
+                        <li>Resistance included refusal to eat, mutiny, and jumping overboard</li>
+                    </ul>
+
+                    <h3>Plantation Life</h3>
+                    <p><strong>Caribbean Sugar Plantations:</strong></p>
+                    <ul>
+                        <li>Brutal conditions — average life expectancy of enslaved workers was just <strong>7 years</strong> after arrival</li>
+                        <li>Sugar harvesting and processing was extremely dangerous work</li>
+                        <li>Plantations needed constant supply of new enslaved people due to high death rates</li>
+                    </ul>
+                    <p><strong>Southern Mainland Colonies:</strong></p>
+                    <ul>
+                        <li>Virginia &amp; Maryland: <strong>tobacco</strong> plantations</li>
+                        <li>South Carolina &amp; Georgia: <strong>rice and indigo</strong> plantations</li>
+                        <li>Slightly less brutal than Caribbean but still horrific — families torn apart, punishment by whipping</li>
+                    </ul>
+
+                    <h3>Resistance</h3>
+                    <ul>
+                        <li><strong>Stono Rebellion (1739)</strong> — largest slave uprising in mainland colonies (South Carolina). Around 80 enslaved people marched toward Spanish Florida.</li>
+                        <li><strong>Tacky's Rebellion (1760)</strong> — major uprising in Jamaica involving over 1,000 enslaved people</li>
+                        <li>Day-to-day resistance: working slowly, breaking tools, running away, maintaining African cultural practices</li>
+                    </ul>
+
+                    <div class="source-box">
+                        <h4>📜 Key Source</h4>
+                        <p>"I was soon put down under the decks, and there I received such a salutation in my nostrils as I had never experienced in my life... The closeness of the place, and the heat of the climate, added to the number in the ship, which was so crowded that each had scarcely room to turn himself, almost suffocated us." — Olaudah Equiano, describing the Middle Passage</p>
+                    </div>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>Remember that slavery is central to understanding the economic foundations of British America. The Declaration of Independence's promise of "liberty" while slavery continued is one of the key contradictions you should be able to discuss.</p>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "What percentage of Jamaica's population were enslaved people by 1750?",
+                        options: ["About 20%", "About 40%", "About 60%", "Over 80%"],
+                        correct: 3
+                    },
+                    {
+                        question: "What was the Stono Rebellion?",
+                        options: ["A colonial protest against taxes", "The largest slave uprising in the mainland colonies", "A Native American attack on settlers", "A boycott of British goods"],
+                        correct: 1
+                    }
+                ]
+            },
+            5: {
+                title: "Colonial Society: Life in the Thirteen Colonies",
+                period: "1713–1750s",
+                region: "All Regions",
+                category: "Society & Culture",
+                content: `
+                    <h3>New England Colonies</h3>
+                    <ul>
+                        <li>Founded by <strong>Puritans</strong> seeking religious freedom</li>
+                        <li>Economy based on <strong>fishing, shipbuilding, trade, and small farming</strong></li>
+                        <li><strong>Town meetings</strong> — direct democracy where free men discussed and voted on local issues</li>
+                        <li>High value placed on <strong>education and literacy</strong> (Harvard founded 1636)</li>
+                        <li>Relatively <strong>equal</strong> society compared to the South (though not for women or non-whites)</li>
+                    </ul>
+
+                    <h3>Middle Colonies</h3>
+                    <ul>
+                        <li>Known as the <strong>"bread basket"</strong> — fertile land producing wheat and grain</li>
+                        <li>Most <strong>diverse</strong> colonies — Dutch, German, Scots-Irish, Swedish settlers alongside English</li>
+                        <li><strong>Religious tolerance</strong>, especially in Pennsylvania (Quaker-founded)</li>
+                        <li>Major cities: <strong>Philadelphia and New York</strong> became thriving commercial centres</li>
+                    </ul>
+
+                    <h3>Southern Colonies</h3>
+                    <ul>
+                        <li>Economy dominated by <strong>plantation agriculture</strong> — tobacco (Virginia), rice &amp; indigo (Carolinas)</li>
+                        <li>Rigid <strong>social hierarchy</strong>: wealthy planters at the top, poor whites, then enslaved Africans</li>
+                        <li>Most <strong>unequal</strong> society — a small elite controlled most of the land and political power</li>
+                        <li><strong>Anglican Church</strong> was the established church</li>
+                    </ul>
+
+                    <h3>Social Hierarchy Across All Colonies</h3>
+                    <ul>
+                        <li><strong>Gentry/Elites</strong> — wealthy merchants and planters; dominated politics</li>
+                        <li><strong>Middle sort</strong> — farmers, artisans, shopkeepers</li>
+                        <li><strong>Lower sort</strong> — labourers, servants, the poor</li>
+                        <li><strong>Indentured servants</strong> — worked 4-7 years in exchange for passage to America</li>
+                        <li><strong>Enslaved people</strong> — no rights, legally property</li>
+                        <li><strong>Women</strong> — limited legal rights; could not vote or hold office (but crucial to household economy)</li>
+                    </ul>
+
+                    <h3>Population Growth</h3>
+                    <p>The colonial population exploded from about <strong>400,000 in 1713</strong> to over <strong>2.5 million by 1775</strong>. This rapid growth put pressure on land and brought conflict with Native Americans and the French.</p>
+                `,
+                quiz: [
+                    {
+                        question: "Why were the Middle Colonies called the 'bread basket'?",
+                        options: ["They imported the most bread from Britain", "They had the most bakeries", "They produced large quantities of wheat and grain", "They had the highest population"],
+                        correct: 2
+                    },
+                    {
+                        question: "What was an indentured servant?",
+                        options: ["An enslaved person from Africa", "Someone who worked for years in exchange for passage to America", "A colonial governor's assistant", "A British soldier stationed in the colonies"],
+                        correct: 1
+                    }
+                ]
+            },
+            6: {
+                title: "The Great Awakening",
+                period: "1730s–1740s",
+                region: "All Colonies",
+                category: "Society & Culture",
+                content: `
+                    <h3>What Was the Great Awakening?</h3>
+                    <p>A massive <strong>evangelical religious revival</strong> that swept through the colonies in the 1730s and 1740s. Charismatic preachers drew enormous crowds and challenged the authority of established churches.</p>
+
+                    <h3>Key Figures</h3>
+                    <ul>
+                        <li><strong>Jonathan Edwards</strong> — New England minister famous for his terrifying sermon "Sinners in the Hands of an Angry God" (1741)</li>
+                        <li><strong>George Whitefield</strong> — British preacher who toured the colonies drawing crowds of up to 30,000. He was perhaps the first "celebrity" in America.</li>
+                    </ul>
+
+                    <h3>Key Ideas</h3>
+                    <ul>
+                        <li>Personal, emotional religious experience mattered more than formal church hierarchy</li>
+                        <li><strong>Everyone was equal before God</strong> — you didn't need an educated minister to tell you how to worship</li>
+                        <li>Challenged the authority of established churches and their ministers</li>
+                        <li>Split churches into <strong>"Old Lights"</strong> (traditional) and <strong>"New Lights"</strong> (revivalist)</li>
+                    </ul>
+
+                    <h3>Why Does This Matter for the Revolution?</h3>
+                    <ul>
+                        <li>It taught colonists to <strong>question authority</strong> — if you could challenge a minister, why not a king?</li>
+                        <li>It was the first <strong>mass movement</strong> to unite colonists across colonial boundaries</li>
+                        <li>It promoted ideas of <strong>individual rights and equality</strong></li>
+                        <li>New colleges were founded (Princeton, Brown, Dartmouth) — spreading education and critical thinking</li>
+                    </ul>
+
+                    <div class="source-box">
+                        <h4>📜 Key Source</h4>
+                        <p>"The God that holds you over the pit of hell, much as one holds a spider or some loathsome insect over the fire, abhors you and is dreadfully provoked." — Jonathan Edwards, "Sinners in the Hands of an Angry God," 1741</p>
+                    </div>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>The Great Awakening is often overlooked but it's important for explaining the LONG-TERM causes of revolution. It helped create a shared colonial identity and encouraged people to think for themselves — skills they would later apply to politics.</p>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "Who was George Whitefield?",
+                        options: ["A colonial governor", "An itinerant preacher who drew huge crowds across the colonies", "A British general", "The author of Common Sense"],
+                        correct: 1
+                    },
+                    {
+                        question: "How did the Great Awakening contribute to revolutionary thinking?",
+                        options: ["It encouraged colonists to obey the King", "It taught people to question authority and think for themselves", "It had no political impact", "It strengthened loyalty to the Anglican Church"],
+                        correct: 1
+                    }
+                ]
+            },
+            7: {
+                title: "Native Americans & the Colonial Frontier",
+                period: "1713–1750s",
+                region: "Frontier",
+                category: "Native Americans",
+                content: `
+                    <h3>Major Native American Groups</h3>
+                    <ul>
+                        <li><strong>Iroquois Confederacy (Haudenosaunee)</strong> — Six nations in modern-day New York. Powerful, well-organised, and skilled diplomats who played Britain and France against each other.</li>
+                        <li><strong>Cherokee</strong> — Major nation in the southern Appalachians</li>
+                        <li><strong>Algonquian peoples</strong> — Various nations across the northeast and Great Lakes region, many allied with France</li>
+                        <li><strong>Creek, Choctaw, Chickasaw</strong> — Southern nations with complex relationships with both European powers</li>
+                    </ul>
+
+                    <h3>The Fur Trade</h3>
+                    <ul>
+                        <li>The <strong>fur trade</strong> was the main basis for European-Native relations</li>
+                        <li>Native peoples traded beaver pelts and other furs for European goods (guns, metal tools, textiles, alcohol)</li>
+                        <li>This trade created both <strong>alliances and dependencies</strong></li>
+                        <li>Competition for fur trade routes was a major cause of conflict</li>
+                    </ul>
+
+                    <h3>The "Middle Ground"</h3>
+                    <p>Historian Richard White described the frontier as a <span class="key-term">"middle ground"</span> — a place where neither Europeans nor Native Americans had total control, and both sides had to negotiate and compromise. This broke down as colonial population grew.</p>
+
+                    <h3>Pressure on Native Lands</h3>
+                    <ul>
+                        <li>Colonial population growth drove demand for <strong>more land</strong></li>
+                        <li>Colonists pushed westward into the <strong>Ohio Valley and Appalachian region</strong></li>
+                        <li>Land speculators (including George Washington) bought or claimed huge tracts</li>
+                        <li>Native peoples were forced to cede territory through <strong>treaties, fraud, and force</strong></li>
+                        <li>Disease continued to devastate Native populations</li>
+                    </ul>
+
+                    <h3>Alliance Politics</h3>
+                    <ul>
+                        <li>Most Iroquois nations maintained a careful <strong>neutrality</strong> or leaned toward Britain</li>
+                        <li>Many Algonquian nations allied with <strong>France</strong> — the French were seen as less threatening because they were fewer in number and focused on trade rather than farming</li>
+                        <li>These alliances would prove critical during the French &amp; Indian War</li>
+                    </ul>
+                `,
+                quiz: [
+                    {
+                        question: "Why did many Native Americans prefer alliance with France over Britain?",
+                        options: ["France paid them more", "The French were fewer in number and focused on trade, not land seizure", "France had a stronger military", "The British refused to trade"],
+                        correct: 1
+                    }
+                ]
+            },
+            8: {
+                title: "King George's War",
+                period: "1744–1748",
+                region: "New England / Frontier",
+                category: "Wars & Conflict",
+                content: `
+                    <h3>Background</h3>
+                    <p>King George's War was the North American part of the <strong>War of the Austrian Succession</strong> (1740–1748) in Europe. It was essentially another round in the ongoing Anglo-French rivalry.</p>
+
+                    <h3>Key Event: The Siege of Louisbourg (1745)</h3>
+                    <ul>
+                        <li>Louisbourg was a <strong>major French fortress</strong> on Cape Breton Island (modern Nova Scotia) — it guarded the entrance to the St Lawrence River and New France</li>
+                        <li>A force of <strong>New England militia</strong> (about 4,000 men) under William Pepperrell, supported by the Royal Navy, besieged and captured the fortress</li>
+                        <li>This was a remarkable achievement — colonial volunteers had captured one of the <strong>strongest fortifications in North America</strong></li>
+                    </ul>
+
+                    <h3>The Bitter Aftermath</h3>
+                    <ul>
+                        <li>At the <strong>Treaty of Aix-la-Chapelle (1748)</strong>, Britain gave Louisbourg BACK to France in exchange for Madras in India</li>
+                        <li>New England colonists were <strong>furious</strong> — they had sacrificed lives and money for nothing</li>
+                        <li>This taught colonists that <strong>Britain's priorities were not the same as theirs</strong></li>
+                        <li>It also showed that colonial militia could fight effectively</li>
+                    </ul>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>King George's War shows that colonial resentment of British policy didn't start in the 1760s. The return of Louisbourg created real bitterness and made colonists question whether Britain truly had their interests at heart.</p>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "Why were New England colonists angry after the Treaty of Aix-la-Chapelle?",
+                        options: ["Britain raised their taxes", "Britain gave Louisbourg back to France after colonists had fought to capture it", "France invaded New England", "Britain refused to defend them"],
+                        correct: 1
+                    }
+                ]
+            },
+            9: {
+                title: "The French & Indian War: Causes & Early Battles",
+                period: "1754–1763",
+                region: "Frontier",
+                category: "Wars & Conflict",
+                content: `
+                    <h3>Causes of the War</h3>
+                    <ul>
+                        <li><strong>The Ohio Valley</strong> — both Britain and France claimed this rich territory. France built a chain of forts to connect Canada to Louisiana.</li>
+                        <li><strong>Colonial expansion</strong> — Virginia land speculators (including the Ohio Company) wanted to settle and profit from the area</li>
+                        <li><strong>Native American alliances</strong> — many Ohio Valley nations sided with France</li>
+                        <li><strong>Long-standing Anglo-French rivalry</strong> — this was the latest chapter in a global struggle for empire</li>
+                    </ul>
+
+                    <h3>George Washington's First Mission (1753–1754)</h3>
+                    <ul>
+                        <li>Virginia sent 21-year-old <strong>George Washington</strong> to warn the French to leave the Ohio Valley — they refused</li>
+                        <li>Washington returned with a small force and built <strong>Fort Necessity</strong></li>
+                        <li>His men ambushed a French patrol, killing the commander Jumonville — this effectively <strong>started the war</strong></li>
+                        <li>The French counter-attacked and forced Washington to surrender Fort Necessity (July 1754)</li>
+                    </ul>
+
+                    <h3>The Albany Congress (1754)</h3>
+                    <ul>
+                        <li>Benjamin Franklin proposed the <strong>Albany Plan of Union</strong> — a unified colonial government for defence</li>
+                        <li>The plan was <strong>rejected</strong> by all colonial assemblies — they didn't want to give up autonomy</li>
+                        <li>Franklin's famous cartoon: <strong>"Join, or Die"</strong> — showing a snake divided into colonial segments</li>
+                    </ul>
+
+                    <h3>Braddock's Defeat (1755)</h3>
+                    <ul>
+                        <li>General Edward Braddock led 1,400 British regulars and colonial militia to capture Fort Duquesne</li>
+                        <li>Ambushed by French and Native American forces at the <strong>Battle of the Monongahela</strong></li>
+                        <li>Braddock was killed; two-thirds of his force became casualties</li>
+                        <li>Washington survived and helped lead the retreat — gaining military experience and reputation</li>
+                        <li>This disaster showed that <strong>European-style warfare didn't work</strong> in the American wilderness</li>
+                    </ul>
+
+                    <div class="source-box">
+                        <h4>📜 Key Source</h4>
+                        <p>"We have been most scandalously beaten by a trifling body of men." — George Washington, after Braddock's defeat, 1755</p>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "What was the Albany Plan of Union?",
+                        options: ["A peace treaty with France", "Benjamin Franklin's proposal for a unified colonial government", "A plan to divide Native American lands", "A British military strategy"],
+                        correct: 1
+                    },
+                    {
+                        question: "Why was Braddock's defeat significant?",
+                        options: ["It ended the war", "It showed European-style warfare didn't work in American conditions", "Britain immediately won the Ohio Valley", "France surrendered"],
+                        correct: 1
+                    }
+                ]
+            },
+            10: {
+                title: "The Seven Years' War & British Victory",
+                period: "1756–1763",
+                region: "Frontier / Atlantic",
+                category: "Wars & Conflict",
+                content: `
+                    <h3>William Pitt's Strategy</h3>
+                    <p>William Pitt the Elder became Secretary of State in 1757 and transformed Britain's war effort:</p>
+                    <ul>
+                        <li>Made North America the <strong>primary theatre</strong> of the war</li>
+                        <li>Sent <strong>large numbers of British regulars</strong> and massive financial resources</li>
+                        <li>Promised to <strong>reimburse colonial war expenses</strong> — encouraging colonial participation</li>
+                        <li>Appointed talented young commanders like <strong>James Wolfe</strong></li>
+                    </ul>
+
+                    <h3>Key British Victories</h3>
+                    <ul>
+                        <li><strong>Louisbourg (1758)</strong> — captured again, this time permanently. Opened the way to Quebec.</li>
+                        <li><strong>Fort Duquesne (1758)</strong> — finally taken. Renamed Fort Pitt (modern Pittsburgh).</li>
+                        <li><strong>Quebec (1759)</strong> — the decisive battle. General Wolfe's forces scaled the cliffs to the Plains of Abraham. Both Wolfe and French commander Montcalm were killed. Quebec fell.</li>
+                        <li><strong>Montreal (1760)</strong> — the last major French city in Canada surrendered.</li>
+                    </ul>
+
+                    <h3>The Treaty of Paris (1763)</h3>
+                    <p>The peace settlement transformed the map of North America:</p>
+                    <ul>
+                        <li>France ceded <strong>all of Canada</strong> and all territory east of the Mississippi to Britain</li>
+                        <li>France gave <strong>Louisiana</strong> (west of Mississippi) to Spain as compensation for Spain's losses</li>
+                        <li>Spain ceded <strong>Florida</strong> to Britain</li>
+                        <li>France was essentially <strong>eliminated</strong> from mainland North America</li>
+                    </ul>
+
+                    <h3>Consequences</h3>
+                    <ul>
+                        <li>Britain now had a <strong>massive empire</strong> to govern and defend — at enormous cost</li>
+                        <li>The war left Britain with a <strong>national debt of £137 million</strong> (doubled during the war)</li>
+                        <li>With France gone, colonists felt <strong>less dependent</strong> on British military protection</li>
+                        <li>Britain decided the colonies should <strong>help pay for their own defence</strong> — leading directly to the taxation crisis</li>
+                    </ul>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>The Seven Years' War is THE key turning point. Victory created the conditions for revolution: massive debt led to taxation, the removal of France meant colonists felt safer going it alone, and colonists had gained military experience and confidence.</p>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "What did France lose at the Treaty of Paris (1763)?",
+                        options: ["Only Quebec", "All territory east of the Mississippi and Canada", "Just Louisiana", "Nothing significant"],
+                        correct: 1
+                    },
+                    {
+                        question: "Why did British victory actually help cause the American Revolution?",
+                        options: ["France encouraged colonists to rebel", "The war debt led Britain to tax colonies, and removing France made colonists feel they didn't need British protection", "Britain lost too many soldiers", "The colonists were angry about losing"],
+                        correct: 1
+                    }
+                ]
+            },
+            11: {
+                title: "Pontiac's War & the Proclamation Line",
+                period: "1763",
+                region: "Frontier",
+                category: "Native Americans",
+                content: `
+                    <h3>Background</h3>
+                    <p>After the French defeat, Native Americans in the Great Lakes and Ohio Valley faced a crisis. The French had been <strong>trading partners</strong> who treated them with relative respect. The British were very different:</p>
+                    <ul>
+                        <li>British commander <strong>General Amherst</strong> cut off the gifts and supplies that the French had provided</li>
+                        <li>British traders were often <strong>dishonest and disrespectful</strong></li>
+                        <li>Colonists flooded into Native lands with no intention of leaving</li>
+                    </ul>
+
+                    <h3>Pontiac's War (1763)</h3>
+                    <ul>
+                        <li>Led by <strong>Pontiac</strong>, an Ottawa war chief, a coalition of Native nations attacked British forts and settlements</li>
+                        <li><strong>Eight of eleven British forts</strong> west of the Appalachians were captured</li>
+                        <li>Around <strong>2,000 colonists killed</strong> and many more displaced</li>
+                        <li>The British eventually suppressed the rebellion through military force</li>
+                        <li>Infamously, General Amherst suggested using <strong>smallpox-infected blankets</strong> as biological warfare</li>
+                    </ul>
+
+                    <h3>The Royal Proclamation of 1763</h3>
+                    <p>In response to Pontiac's War, King George III issued the Royal Proclamation:</p>
+                    <ul>
+                        <li>Drew a <strong>line along the Appalachian Mountains</strong></li>
+                        <li>Colonists were <strong>forbidden</strong> from settling west of the line</li>
+                        <li>The western territory was reserved for <strong>Native Americans</strong></li>
+                        <li>Any existing settlements west of the line had to be <strong>abandoned</strong></li>
+                    </ul>
+
+                    <h3>Colonial Reaction</h3>
+                    <ul>
+                        <li>Colonists were <strong>outraged</strong> — they had fought the French partly to gain access to these lands</li>
+                        <li>Land speculators (including Washington, Franklin, and many Virginia elites) stood to <strong>lose fortunes</strong></li>
+                        <li>Many colonists simply <strong>ignored</strong> the Proclamation and continued settling westward</li>
+                        <li>It was one of the first major post-war grievances against British policy</li>
+                    </ul>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>The Proclamation of 1763 is often the FIRST grievance listed when explaining causes of the Revolution. It showed colonists that Britain would prioritise peace with Native Americans over colonial ambitions — and it came before any of the taxation disputes.</p>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "What did the Royal Proclamation of 1763 do?",
+                        options: ["Increased colonial taxes", "Banned settlement west of the Appalachian Mountains", "Declared war on France", "Gave colonists new land rights"],
+                        correct: 1
+                    }
+                ]
+            },
+            12: {
+                title: "The Sugar Act & Stamp Act Crisis",
+                period: "1764–1765",
+                region: "All Colonies",
+                category: "Revolution",
+                content: `
+                    <h3>Why Did Britain Start Taxing?</h3>
+                    <ul>
+                        <li>The Seven Years' War left Britain with a <strong>debt of £137 million</strong></li>
+                        <li>Maintaining <strong>10,000 troops</strong> in North America cost £350,000 per year</li>
+                        <li>British taxpayers were already paying <strong>26 shillings per person</strong> in tax compared to just <strong>1 shilling per person</strong> in the colonies</li>
+                        <li>Prime Minister George Grenville believed it was <strong>only fair</strong> that colonists should contribute</li>
+                    </ul>
+
+                    <h3>The Sugar Act (1764)</h3>
+                    <ul>
+                        <li>Actually <strong>reduced</strong> the duty on foreign molasses (from 6d to 3d per gallon)</li>
+                        <li>But for the first time, the tax was to be <strong>strictly enforced</strong> — ending the era of salutary neglect</li>
+                        <li>New <strong>admiralty courts</strong> (without juries) would try smugglers</li>
+                        <li>Colonists objected to the principle: this was a <strong>revenue tax</strong>, not a trade regulation</li>
+                    </ul>
+
+                    <h3>The Stamp Act (1765)</h3>
+                    <p>This was the first <strong>direct tax</strong> ever imposed on the colonies by Parliament:</p>
+                    <ul>
+                        <li>Required a <strong>tax stamp</strong> on all printed materials — newspapers, legal documents, playing cards, pamphlets</li>
+                        <li>Affected <strong>virtually everyone</strong>, especially lawyers, merchants, and printers</li>
+                        <li>Revenue would pay for <strong>colonial defence</strong></li>
+                    </ul>
+
+                    <h3>"No Taxation Without Representation!"</h3>
+                    <ul>
+                        <li>Colonists argued that only their <strong>elected assemblies</strong> had the right to tax them</li>
+                        <li>They had <strong>no representatives</strong> in the British Parliament</li>
+                        <li>Britain countered with the idea of <strong>"virtual representation"</strong> — Parliament represented all British subjects everywhere</li>
+                        <li>Colonists rejected this completely</li>
+                    </ul>
+
+                    <div class="source-box">
+                        <h4>📜 Key Source</h4>
+                        <p>"Taxation without representation is tyranny." — Attributed to James Otis, Massachusetts, 1765</p>
+                    </div>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>When writing about taxation, always explain BOTH sides. Britain genuinely believed the colonists should contribute. Colonists weren't necessarily against paying — they objected to WHO was imposing the tax (Parliament rather than their own assemblies).</p>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "Why did the Stamp Act cause more anger than the Sugar Act?",
+                        options: ["It was a higher tax", "It was the first DIRECT tax imposed by Parliament and affected almost everyone", "It only affected merchants", "It was imposed by France"],
+                        correct: 1
+                    },
+                    {
+                        question: "What did 'virtual representation' mean?",
+                        options: ["Colonists could vote in British elections", "Parliament claimed to represent all British subjects, even without colonial MPs", "Colonial assemblies had been abolished", "The King represented the colonies directly"],
+                        correct: 1
+                    }
+                ]
+            },
+            13: {
+                title: "Sons of Liberty & Colonial Protest",
+                period: "1765–1766",
+                region: "All Colonies",
+                category: "Revolution",
+                content: `
+                    <h3>The Sons of Liberty</h3>
+                    <ul>
+                        <li>Secret organisations formed in towns across the colonies to <strong>resist the Stamp Act</strong></li>
+                        <li>Key leaders: <strong>Samuel Adams</strong> (Boston), <strong>Patrick Henry</strong> (Virginia), <strong>John Hancock</strong></li>
+                        <li>Used <strong>intimidation and violence</strong> against stamp distributors — tarring and feathering, destroying property</li>
+                        <li>Forced stamp distributors to <strong>resign</strong> — making the Act unenforceable</li>
+                    </ul>
+
+                    <h3>The Stamp Act Congress (1765)</h3>
+                    <ul>
+                        <li><strong>Nine colonies</strong> sent delegates to New York in October 1765</li>
+                        <li>Issued a <strong>Declaration of Rights and Grievances</strong></li>
+                        <li>Agreed that <strong>only colonial assemblies</strong> had the right to tax colonists</li>
+                        <li>This was significant — colonies were <strong>working together</strong> for the first time on a political issue</li>
+                    </ul>
+
+                    <h3>Boycotts</h3>
+                    <ul>
+                        <li>Colonial merchants organised <strong>non-importation agreements</strong> — refusing to buy British goods</li>
+                        <li>Women played a crucial role through <strong>"homespun" movements</strong> — making their own cloth instead of buying British textiles</li>
+                        <li>These boycotts hit British merchants hard — many petitioned Parliament to repeal the Act</li>
+                    </ul>
+
+                    <h3>Repeal and the Declaratory Act (1766)</h3>
+                    <ul>
+                        <li>Facing economic pressure and colonial resistance, Parliament <strong>repealed</strong> the Stamp Act in March 1766</li>
+                        <li>But simultaneously passed the <strong>Declaratory Act</strong> — asserting that Parliament had the right to legislate for the colonies "in all cases whatsoever"</li>
+                        <li>Colonists celebrated the repeal but largely <strong>ignored</strong> the Declaratory Act — a dangerous disconnect</li>
+                    </ul>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>The Declaratory Act is often overlooked but it's crucial. It shows that Britain NEVER accepted the colonial argument about taxation. Parliament believed it was being generous by repealing the Stamp Act — not that the colonists were right.</p>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "What did the Declaratory Act state?",
+                        options: ["Colonial taxes were illegal", "Parliament had the right to make laws for the colonies 'in all cases whatsoever'", "The colonies were independent", "Only colonial assemblies could impose taxes"],
+                        correct: 1
+                    }
+                ]
+            },
+            14: {
+                title: "The Townshend Acts & Growing Tensions",
+                period: "1767–1770",
+                region: "New England / All Colonies",
+                category: "Revolution",
+                content: `
+                    <h3>The Townshend Acts (1767)</h3>
+                    <p>Chancellor of the Exchequer Charles Townshend imposed new <strong>indirect taxes</strong> (duties) on goods imported into the colonies:</p>
+                    <ul>
+                        <li>Taxes on <strong>glass, lead, paint, paper, and tea</strong></li>
+                        <li>Revenue would pay for <strong>colonial governors and judges</strong> — making them independent of colonial assemblies</li>
+                        <li>Established a new <strong>Board of Customs Commissioners</strong> in Boston to enforce collection</li>
+                        <li>Issued <strong>writs of assistance</strong> — general search warrants allowing customs officials to search any property</li>
+                    </ul>
+
+                    <h3>Colonial Response</h3>
+                    <ul>
+                        <li><strong>John Dickinson's "Letters from a Farmer in Pennsylvania"</strong> — argued any tax for revenue (not trade regulation) was unconstitutional</li>
+                        <li><strong>Samuel Adams' Massachusetts Circular Letter</strong> — urged all colonies to resist together</li>
+                        <li>New <strong>non-importation agreements</strong> — boycotts of British goods</li>
+                        <li><strong>Daughters of Liberty</strong> — women organised boycotts and produced homespun cloth</li>
+                    </ul>
+
+                    <h3>British Troops in Boston (1768)</h3>
+                    <ul>
+                        <li>In response to growing unrest, Britain sent <strong>4,000 troops</strong> to Boston — a town of about 16,000 people</li>
+                        <li>Soldiers were quartered in public buildings and on Boston Common</li>
+                        <li>Tension between soldiers and civilians grew — soldiers competed for <strong>part-time work</strong> with locals</li>
+                        <li>Name-calling, harassment, and brawls became common</li>
+                    </ul>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>The Townshend Acts showed that Parliament had NOT given up on taxing the colonies despite repealing the Stamp Act. The decision to pay governors from tax revenue was especially provocative — it would remove colonial assemblies' power of the purse.</p>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "Why was paying colonial governors from tax revenue controversial?",
+                        options: ["Governors were paid too much", "It removed colonial assemblies' control over the governor — their main source of political power", "Governors didn't want to be paid by Britain", "It was cheaper for the colonies"],
+                        correct: 1
+                    }
+                ]
+            },
+            15: {
+                title: "The Boston Massacre",
+                period: "1770",
+                region: "New England",
+                category: "Revolution",
+                content: `
+                    <h3>What Happened? — 5 March 1770</h3>
+                    <ul>
+                        <li>A crowd of colonists gathered outside the <strong>Custom House</strong> on King Street, Boston</li>
+                        <li>They harassed the British sentry — throwing snowballs, ice, and oyster shells, shouting insults</li>
+                        <li>Captain Thomas Preston brought <strong>eight soldiers</strong> to support the sentry</li>
+                        <li>The crowd grew to several hundred, pressing in on the soldiers</li>
+                        <li>Someone yelled <strong>"Fire!"</strong> (it's disputed who) and the soldiers shot into the crowd</li>
+                        <li><strong>Five colonists killed</strong>: Crispus Attucks (a mixed-race man, possibly formerly enslaved), Samuel Gray, James Caldwell, Samuel Maverick, and Patrick Carr</li>
+                    </ul>
+
+                    <h3>The Propaganda War</h3>
+                    <ul>
+                        <li><strong>Paul Revere's engraving</strong> depicted the event as a deliberate, organised massacre — showing soldiers firing in an ordered line into a peaceful crowd</li>
+                        <li>Samuel Adams called it the <strong>"Boston Massacre"</strong> and ensured maximum publicity</li>
+                        <li>The event was used to portray the British as <strong>tyrannical oppressors</strong></li>
+                        <li>Annual commemorations kept the memory alive</li>
+                    </ul>
+
+                    <h3>The Trial</h3>
+                    <ul>
+                        <li>The soldiers were put on trial — defended by <strong>John Adams</strong> (future president and a Patriot!)</li>
+                        <li>Adams believed in the <strong>rule of law</strong> — everyone deserved a fair trial</li>
+                        <li>Six soldiers were <strong>acquitted</strong>; two were found guilty of manslaughter (branded on their thumbs)</li>
+                        <li>The trial actually showed the colonial legal system worked — but the propaganda was far more powerful</li>
+                    </ul>
+
+                    <div class="source-box">
+                        <h4>📜 Key Source Analysis</h4>
+                        <p>Paul Revere's engraving shows soldiers lined up in formation, firing on command into a peaceful crowd under a sign reading "Butcher's Hall." In reality, the soldiers were surrounded by an aggressive mob and the shooting was chaotic. This is an excellent source for discussing RELIABILITY and PURPOSE.</p>
+                    </div>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>The Boston Massacre is perfect for source analysis questions. Compare Revere's engraving with trial testimony to discuss how events can be interpreted differently depending on purpose and audience. Was it a 'massacre' or self-defence? The answer depends on perspective.</p>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "Who was Crispus Attucks?",
+                        options: ["The British captain", "The first person killed — a mixed-race man, possibly formerly enslaved", "Paul Revere's assistant", "The colonial governor"],
+                        correct: 1
+                    },
+                    {
+                        question: "Why is Paul Revere's engraving considered unreliable?",
+                        options: ["He wasn't there", "It deliberately misrepresented the event to make the British look like organised murderers", "It was made too long after the event", "It showed too few soldiers"],
+                        correct: 1
+                    }
+                ]
+            },
+            16: {
+                title: "The Boston Tea Party",
+                period: "1773",
+                region: "New England",
+                category: "Revolution",
+                content: `
+                    <h3>Background: The Tea Act (1773)</h3>
+                    <ul>
+                        <li>By 1773, most Townshend duties had been repealed — EXCEPT the tax on <strong>tea</strong> (kept as a symbol of Parliament's authority)</li>
+                        <li>The <strong>East India Company</strong> was near bankruptcy with 18 million pounds of unsold tea</li>
+                        <li>The Tea Act allowed the Company to sell directly to the colonies, <strong>bypassing colonial merchants</strong></li>
+                        <li>Even with the tax, Company tea would be <strong>cheaper</strong> than smuggled Dutch tea</li>
+                    </ul>
+
+                    <h3>Why Were Colonists Angry?</h3>
+                    <ul>
+                        <li>It wasn't about the <strong>price</strong> — it was about the <strong>principle</strong></li>
+                        <li>If colonists accepted cheaper taxed tea, they would be <strong>accepting Parliament's right to tax them</strong></li>
+                        <li>It threatened to create a <strong>monopoly</strong>, cutting out colonial merchants and smugglers</li>
+                        <li>The principle of <strong>"no taxation without representation"</strong> was at stake</li>
+                    </ul>
+
+                    <h3>The Tea Party — 16 December 1773</h3>
+                    <ul>
+                        <li>Three ships carrying East India Company tea arrived in Boston Harbor</li>
+                        <li>Governor Hutchinson refused to let them leave without unloading</li>
+                        <li>After a mass meeting at the Old South Meeting House, about <strong>116 men</strong> disguised as Mohawk Indians boarded the ships</li>
+                        <li>They dumped <strong>342 chests of tea</strong> (worth about £10,000 — roughly £1.7 million today) into the harbor</li>
+                        <li>The action was <strong>disciplined</strong> — no other cargo was damaged, no one was hurt</li>
+                    </ul>
+
+                    <div class="source-box">
+                        <h4>📜 Key Source</h4>
+                        <p>"This is the most magnificent Movement of all. There is a Dignity, a Majesty, a Sublimity, in this last Effort of the Patriots, that I greatly admire." — John Adams, diary entry, December 1773</p>
+                    </div>
+
+                    <h3>Reactions</h3>
+                    <ul>
+                        <li><strong>Patriots</strong> celebrated it as a bold stand for liberty</li>
+                        <li><strong>Loyalists</strong> condemned it as destruction of private property</li>
+                        <li><strong>King George III</strong> was furious: "The Colonies must either submit or triumph"</li>
+                        <li>Similar "tea parties" occurred in other ports (New York, Charleston, Annapolis)</li>
+                    </ul>
+                `,
+                quiz: [
+                    {
+                        question: "Why did colonists object to the Tea Act even though it made tea cheaper?",
+                        options: ["They didn't like tea", "Accepting it meant accepting Parliament's right to tax them", "The tea was bad quality", "They preferred French tea"],
+                        correct: 1
+                    }
+                ]
+            },
+            17: {
+                title: "The Intolerable Acts & First Continental Congress",
+                period: "1774",
+                region: "All Colonies",
+                category: "Revolution",
+                content: `
+                    <h3>The Coercive (Intolerable) Acts — 1774</h3>
+                    <p>Britain's response to the Boston Tea Party was severe — four punitive laws designed to punish Massachusetts:</p>
+                    <ul>
+                        <li><strong>Boston Port Act</strong> — closed Boston Harbor until the tea was paid for</li>
+                        <li><strong>Massachusetts Government Act</strong> — revoked the colony's charter; banned town meetings without governor's permission</li>
+                        <li><strong>Administration of Justice Act</strong> — British officials accused of crimes could be tried in Britain, not the colonies</li>
+                        <li><strong>Quartering Act</strong> — required colonists to house British soldiers in private buildings</li>
+                    </ul>
+
+                    <h3>The Quebec Act (1774)</h3>
+                    <ul>
+                        <li>Passed at the same time but not actually connected</li>
+                        <li>Extended Quebec's boundaries into the <strong>Ohio Valley</strong></li>
+                        <li>Granted religious freedom to <strong>French Catholics</strong> in Quebec</li>
+                        <li>Colonists saw this as a <strong>double threat</strong>: losing western lands AND promoting Catholicism</li>
+                    </ul>
+
+                    <h3>Why "Intolerable"?</h3>
+                    <ul>
+                        <li>Britain intended to <strong>isolate Massachusetts</strong> and make an example of it</li>
+                        <li>Instead, the Acts <strong>united the colonies</strong> in sympathy — if Britain could do this to Massachusetts, they could do it to anyone</li>
+                        <li>Other colonies sent <strong>food and supplies</strong> to Boston</li>
+                    </ul>
+
+                    <h3>The First Continental Congress — September–October 1774</h3>
+                    <ul>
+                        <li><strong>56 delegates</strong> from 12 colonies met in <strong>Carpenter's Hall, Philadelphia</strong> (Georgia didn't attend)</li>
+                        <li>Key figures: <strong>Samuel Adams, John Adams, George Washington, Patrick Henry</strong></li>
+                        <li>Agreed on the <strong>Continental Association</strong> — a total boycott of British imports and exports</li>
+                        <li>Sent a <strong>petition to King George III</strong> — asking for the repeal of the Intolerable Acts</li>
+                        <li>Agreed to meet again in May 1775 if grievances weren't addressed</li>
+                        <li>Endorsed the <strong>Suffolk Resolves</strong> — declaring the Intolerable Acts unconstitutional</li>
+                    </ul>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>The Intolerable Acts are a great example of how British policy BACKFIRED. Each action intended to suppress resistance actually increased it. This pattern — action, reaction, escalation — is central to explaining why revolution happened.</p>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "How did the Intolerable Acts backfire on Britain?",
+                        options: ["Massachusetts paid for the tea immediately", "They united the colonies in support of Massachusetts instead of isolating it", "France intervened", "The Acts were never enforced"],
+                        correct: 1
+                    }
+                ]
+            },
+            18: {
+                title: "Lexington & Concord: The Shot Heard Round the World",
+                period: "April 1775",
+                region: "New England",
+                category: "Wars & Conflict",
+                content: `
+                    <h3>Background</h3>
+                    <ul>
+                        <li>General Gage, military governor of Massachusetts, learned that colonists were stockpiling <strong>weapons and ammunition at Concord</strong></li>
+                        <li>He also planned to <strong>arrest Samuel Adams and John Hancock</strong> in Lexington</li>
+                        <li>On the night of 18 April 1775, Gage sent <strong>700 soldiers</strong> to march from Boston to Concord</li>
+                    </ul>
+
+                    <h3>Paul Revere's Ride</h3>
+                    <ul>
+                        <li><strong>Paul Revere, William Dawes, and Samuel Prescott</strong> rode through the night to warn the colonists</li>
+                        <li>"The regulars are coming out!" (NOT "The British are coming!" — colonists still considered themselves British)</li>
+                        <li>The <strong>minutemen</strong> — militia trained to be ready at a minute's notice — began assembling</li>
+                    </ul>
+
+                    <h3>Lexington — 19 April 1775</h3>
+                    <ul>
+                        <li>At dawn, <strong>77 minutemen</strong> under Captain John Parker faced the British advance guard on Lexington Green</li>
+                        <li>Massively outnumbered, Parker reportedly said: <strong>"Stand your ground; don't fire unless fired upon, but if they mean to have a war, let it begin here."</strong></li>
+                        <li>A shot was fired — <strong>no one knows which side fired first</strong> ("the shot heard round the world")</li>
+                        <li><strong>Eight minutemen killed</strong>, ten wounded. The British continued to Concord.</li>
+                    </ul>
+
+                    <h3>Concord</h3>
+                    <ul>
+                        <li>The British searched for weapons but found most had been moved</li>
+                        <li>At <strong>North Bridge</strong>, hundreds of assembled minutemen fired on British soldiers — forcing them to retreat</li>
+                        <li>The march back to Boston became a <strong>nightmare</strong> — colonists fired from behind walls, trees, and buildings</li>
+                        <li>British casualties: <strong>73 killed, 174 wounded, 26 missing</strong></li>
+                        <li>Colonial casualties: <strong>49 killed, 39 wounded, 5 missing</strong></li>
+                    </ul>
+
+                    <h3>Significance</h3>
+                    <ul>
+                        <li>The <strong>war had begun</strong> — there was no turning back</li>
+                        <li>News spread rapidly, inspiring thousands of colonists to take up arms</li>
+                        <li>Within days, <strong>15,000 colonial militia</strong> surrounded Boston</li>
+                    </ul>
+                `,
+                quiz: [
+                    {
+                        question: "What were 'minutemen'?",
+                        options: ["British elite troops", "Colonial militia trained to be ready at a minute's notice", "French soldiers", "Native American warriors"],
+                        correct: 1
+                    }
+                ]
+            },
+            19: {
+                title: "Common Sense & the Road to Independence",
+                period: "1775–1776",
+                region: "All Colonies",
+                category: "Revolution",
+                content: `
+                    <h3>The Second Continental Congress (May 1775)</h3>
+                    <ul>
+                        <li>Met in Philadelphia — now effectively acting as a <strong>national government</strong></li>
+                        <li>Appointed <strong>George Washington</strong> as Commander-in-Chief of the Continental Army</li>
+                        <li>Sent the <strong>"Olive Branch Petition"</strong> to King George III — a final attempt at reconciliation</li>
+                        <li>George III <strong>refused to read it</strong> and declared the colonies in a state of <strong>rebellion</strong></li>
+                    </ul>
+
+                    <h3>Thomas Paine's "Common Sense" (January 1776)</h3>
+                    <p>This 47-page pamphlet transformed the debate:</p>
+                    <ul>
+                        <li>Written in <strong>plain, accessible language</strong> that ordinary people could understand</li>
+                        <li>Sold <strong>500,000 copies</strong> — in a population of 2.5 million, this was extraordinary</li>
+                        <li>Attacked the very idea of <strong>monarchy</strong>: "Of more worth is one honest man to society and in the sight of God, than all the crowned ruffians that ever lived"</li>
+                        <li>Argued that it was <strong>absurd</strong> for a small island to rule a continent</li>
+                        <li>Called for immediate <strong>independence and a republic</strong></li>
+                    </ul>
+
+                    <div class="source-box">
+                        <h4>📜 Key Source</h4>
+                        <p>"There is something very absurd, in supposing a continent to be perpetually governed by an island. In no instance hath nature made the satellite larger than its primary planet." — Thomas Paine, Common Sense, 1776</p>
+                    </div>
+
+                    <h3>Why Was Common Sense So Important?</h3>
+                    <ul>
+                        <li>Before it, many colonists still hoped for <strong>reconciliation</strong> with Britain</li>
+                        <li>Paine made the case that monarchy itself was the problem — not just specific policies</li>
+                        <li>He shifted the debate from <strong>rights within the Empire</strong> to <strong>complete independence</strong></li>
+                        <li>It reached a mass audience and built popular support for independence</li>
+                    </ul>
+
+                    <h3>The Momentum Builds</h3>
+                    <ul>
+                        <li>Through spring 1776, colony after colony instructed their delegates to <strong>vote for independence</strong></li>
+                        <li>On 7 June, Richard Henry Lee of Virginia formally proposed independence</li>
+                        <li>A committee was appointed to draft a declaration: <strong>Thomas Jefferson, John Adams, Benjamin Franklin, Roger Sherman, Robert Livingston</strong></li>
+                    </ul>
+                `,
+                quiz: [
+                    {
+                        question: "What was the main argument of 'Common Sense'?",
+                        options: ["The colonies should pay more tax", "Monarchy was wrong and America should be an independent republic", "The colonies should reconcile with Britain", "France should rule America"],
+                        correct: 1
+                    }
+                ]
+            },
+            20: {
+                title: "The Declaration of Independence",
+                period: "July 1776",
+                region: "Philadelphia",
+                category: "Revolution",
+                content: `
+                    <h3>Drafting the Declaration</h3>
+                    <ul>
+                        <li>Primarily written by <strong>Thomas Jefferson</strong> over about two weeks in June 1776</li>
+                        <li>Edited by <strong>Adams and Franklin</strong>, then by the full Congress</li>
+                        <li>Notable deletion: Jefferson's passage condemning the <strong>slave trade</strong> was removed to keep the support of Southern colonies and some Northern merchants</li>
+                    </ul>
+
+                    <h3>Key Ideas</h3>
+                    <ul>
+                        <li><strong>Natural rights</strong>: "We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness"</li>
+                        <li><strong>Social contract</strong>: Governments derive "their just powers from the consent of the governed"</li>
+                        <li><strong>Right of revolution</strong>: When a government becomes tyrannical, the people have the right "to alter or to abolish it"</li>
+                        <li><strong>List of grievances</strong>: 27 specific complaints against King George III</li>
+                    </ul>
+
+                    <h3>Enlightenment Influences</h3>
+                    <ul>
+                        <li><strong>John Locke</strong> — natural rights (life, liberty, property); social contract theory; right of revolution</li>
+                        <li><strong>Montesquieu</strong> — separation of powers</li>
+                        <li><strong>Rousseau</strong> — the general will and popular sovereignty</li>
+                    </ul>
+
+                    <h3>The Vote — 2 July 1776</h3>
+                    <ul>
+                        <li><strong>12 colonies voted yes</strong> (New York abstained but approved a few days later)</li>
+                        <li>The formal Declaration was adopted on <strong>4 July 1776</strong></li>
+                        <li>It was publicly read to cheering crowds — the Liberty Bell was rung in Philadelphia</li>
+                    </ul>
+
+                    <h3>Contradictions</h3>
+                    <ul>
+                        <li>"All men are created equal" — but <strong>slavery</strong> continued. Jefferson himself enslaved over 600 people in his lifetime</li>
+                        <li><strong>Women</strong> were not included in political equality</li>
+                        <li><strong>Native Americans</strong> were described as "merciless Indian Savages" in the grievances</li>
+                        <li>Only <strong>property-owning white men</strong> could participate in the new democracy</li>
+                    </ul>
+
+                    <div class="source-box">
+                        <h4>📜 Key Source</h4>
+                        <p>"We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness." — Declaration of Independence, 1776</p>
+                    </div>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>For top marks, always discuss the contradictions. The Declaration's lofty ideals vs. the reality of slavery and exclusion is one of the most important things you can analyse. This shows sophisticated understanding of the period.</p>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "Which Enlightenment thinker most influenced the Declaration of Independence?",
+                        options: ["Voltaire", "Hobbes", "John Locke", "Machiavelli"],
+                        correct: 2
+                    },
+                    {
+                        question: "What was removed from Jefferson's original draft?",
+                        options: ["The preamble about natural rights", "A passage condemning the slave trade", "The list of grievances", "References to King George III"],
+                        correct: 1
+                    }
+                ]
+            },
+            21: {
+                title: "The War of Independence: Key Battles & Turning Points",
+                period: "1776–1781",
+                region: "Multiple Regions",
+                category: "Wars & Conflict",
+                content: `
+                    <h3>American Advantages and Disadvantages</h3>
+                    <p><strong>Advantages:</strong></p>
+                    <ul>
+                        <li>Fighting on <strong>home ground</strong> — knowledge of terrain</li>
+                        <li><strong>George Washington's leadership</strong> — kept the army together through defeats</li>
+                        <li><strong>Motivation</strong> — fighting for their homes and liberty</li>
+                        <li><strong>French alliance</strong> (from 1778) — money, troops, and naval power</li>
+                    </ul>
+                    <p><strong>Disadvantages:</strong></p>
+                    <ul>
+                        <li><strong>No professional army</strong> — militia often went home after short enlistments</li>
+                        <li><strong>No navy</strong> to speak of</li>
+                        <li><strong>Limited resources</strong> — weapons, ammunition, clothing, food all in short supply</li>
+                        <li><strong>No unified government</strong> — Congress had limited power</li>
+                    </ul>
+
+                    <h3>Key Events</h3>
+                    <ul>
+                        <li><strong>Bunker Hill (June 1775)</strong> — technically a British victory, but they suffered over 1,000 casualties attacking fortified colonial positions. Showed the Americans could fight.</li>
+                        <li><strong>Defeats in New York (1776)</strong> — Washington's army was badly beaten and retreated across New Jersey</li>
+                        <li><strong>Trenton (December 1776)</strong> — Washington crossed the icy Delaware River on Christmas night and surprised Hessian mercenaries. A crucial morale boost.</li>
+                        <li><strong>Saratoga (October 1777)</strong> — THE TURNING POINT. British General Burgoyne surrendered 6,000 troops. Convinced France to enter the war as an American ally.</li>
+                        <li><strong>Valley Forge (Winter 1777–78)</strong> — Washington's army endured terrible hardship but emerged better trained under Baron von Steuben</li>
+                        <li><strong>French Alliance (1778)</strong> — France recognised American independence and provided troops, naval support, and crucial financial aid</li>
+                    </ul>
+
+                    <h3>Yorktown — October 1781</h3>
+                    <ul>
+                        <li>British General <strong>Cornwallis</strong> was trapped at Yorktown, Virginia</li>
+                        <li><strong>Washington's army</strong> and French troops under Rochambeau besieged him by land</li>
+                        <li>The French fleet under <strong>Admiral de Grasse</strong> blocked escape by sea</li>
+                        <li>Cornwallis <strong>surrendered 8,000 troops</strong> on 19 October 1781</li>
+                        <li>The British band reportedly played <strong>"The World Turned Upside Down"</strong></li>
+                    </ul>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>Saratoga and the French alliance are the most important military turning points. Without French help, American victory was far from certain. Always emphasise that the war was NOT inevitable — it was won through a combination of determination, French aid, and British mistakes.</p>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "Why was the Battle of Saratoga the turning point of the war?",
+                        options: ["It was the first battle", "The American victory convinced France to enter the war as an ally", "Britain surrendered", "Washington was captured"],
+                        correct: 1
+                    }
+                ]
+            },
+            22: {
+                title: "Loyalists, Patriots, and the Divided Colonies",
+                period: "1775–1783",
+                region: "All Colonies",
+                category: "Society & Culture",
+                content: `
+                    <h3>A Divided Society</h3>
+                    <p>The Revolution was also a <strong>civil war</strong> — Americans were deeply divided:</p>
+                    <ul>
+                        <li><strong>Patriots (Whigs)</strong> — roughly 40–45% of colonists. Supported independence.</li>
+                        <li><strong>Loyalists (Tories)</strong> — roughly 15–20% of colonists. Remained loyal to the Crown.</li>
+                        <li><strong>Neutral/undecided</strong> — roughly 35–45%. Tried to stay out of it.</li>
+                    </ul>
+
+                    <h3>Who Were the Loyalists?</h3>
+                    <ul>
+                        <li>Royal officials, Anglican clergy, and wealthy merchants with strong ties to Britain</li>
+                        <li>Recent immigrants from Britain</li>
+                        <li>Some frontier settlers who feared Patriot-controlled colonial governments more than Britain</li>
+                        <li>Some <strong>enslaved people</strong> — Lord Dunmore's Proclamation (1775) offered freedom to enslaved people who fought for Britain</li>
+                        <li>Many Native Americans — who saw the British as a potential check on colonial expansion</li>
+                    </ul>
+
+                    <h3>The Experience of Loyalists</h3>
+                    <ul>
+                        <li><strong>Persecution</strong> — property confiscated, tarred and feathered, driven from their homes</li>
+                        <li>An estimated <strong>60,000–80,000 Loyalists</strong> left America during and after the war</li>
+                        <li>Many went to <strong>Canada, Britain, or the Caribbean</strong></li>
+                    </ul>
+
+                    <h3>African Americans</h3>
+                    <ul>
+                        <li>About <strong>5,000 African Americans</strong> served in the Continental Army</li>
+                        <li>Many more (perhaps <strong>20,000–30,000</strong>) escaped to British lines seeking freedom</li>
+                        <li>After the war, some were <strong>re-enslaved</strong>; others went to Nova Scotia, Sierra Leone, or Britain</li>
+                        <li>Northern states began <strong>gradual emancipation</strong>, but slavery continued in the South</li>
+                    </ul>
+
+                    <h3>Women</h3>
+                    <ul>
+                        <li>Managed farms and businesses while men were away fighting</li>
+                        <li>Served as <strong>nurses, cooks, and camp followers</strong></li>
+                        <li>Some, like <strong>Deborah Sampson</strong>, disguised themselves as men and fought</li>
+                        <li><strong>Abigail Adams</strong> famously wrote to her husband John: "Remember the Ladies"</li>
+                        <li>Despite their contributions, women gained <strong>no new political rights</strong> after the war</li>
+                    </ul>
+
+                    <h3>Native Americans</h3>
+                    <ul>
+                        <li>Most Native nations sided with <strong>Britain</strong> — seeing them as a barrier to colonial expansion</li>
+                        <li>The <strong>Iroquois Confederacy split</strong> — Oneida and Tuscarora supported the Americans; Mohawk, Seneca, Cayuga, and Onondaga supported Britain</li>
+                        <li>After the war, Native peoples were the <strong>biggest losers</strong> — American expansion accelerated without British restraint</li>
+                    </ul>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>For high-level answers, always show awareness that the Revolution affected different groups differently. It was a story of liberation AND exclusion. Not everyone's "liberty" was the same.</p>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "What was Lord Dunmore's Proclamation?",
+                        options: ["A declaration of independence", "An offer of freedom to enslaved people who fought for Britain", "A peace treaty", "A ban on colonial trade"],
+                        correct: 1
+                    }
+                ]
+            },
+            23: {
+                title: "The Treaty of Paris & the Birth of a Nation",
+                period: "1783",
+                region: "Atlantic World",
+                category: "Revolution",
+                content: `
+                    <h3>The Peace Negotiations</h3>
+                    <ul>
+                        <li>After Yorktown, the British Parliament voted to <strong>end the war</strong></li>
+                        <li>Peace negotiations took place in <strong>Paris</strong> between 1782 and 1783</li>
+                        <li>American negotiators: <strong>Benjamin Franklin, John Adams, John Jay</strong></li>
+                        <li>The Americans negotiated separately with Britain, somewhat <strong>sidelining France</strong></li>
+                    </ul>
+
+                    <h3>Terms of the Treaty of Paris (1783)</h3>
+                    <ul>
+                        <li>Britain formally <strong>recognised American independence</strong></li>
+                        <li>American boundaries set: <strong>Atlantic coast to the Mississippi River</strong>; Great Lakes to the north; Florida to the south</li>
+                        <li>Americans gained <strong>fishing rights</strong> off Newfoundland</li>
+                        <li>Creditors on both sides could collect <strong>pre-war debts</strong></li>
+                        <li>Congress would "recommend" that states <strong>return confiscated Loyalist property</strong> (this largely didn't happen)</li>
+                        <li>Britain returned <strong>Florida to Spain</strong></li>
+                    </ul>
+
+                    <h3>What Did Britain Lose?</h3>
+                    <ul>
+                        <li>The thirteen colonies — the most <strong>populous part</strong> of its American empire</li>
+                        <li>The vast territory between the Appalachians and Mississippi</li>
+                        <li>National <strong>prestige and confidence</strong> — how could the world's greatest empire lose to colonial farmers?</li>
+                        <li>The economic benefits of <strong>colonial trade</strong> (though much trade continued)</li>
+                    </ul>
+
+                    <h3>What Did Britain Keep?</h3>
+                    <ul>
+                        <li><strong>Canada</strong> — strengthened by Loyalist refugees</li>
+                        <li>The <strong>Caribbean islands</strong> — still enormously profitable</li>
+                        <li><strong>India</strong> — which would become the centrepiece of the "Second British Empire"</li>
+                        <li><strong>Global naval supremacy</strong> — despite the war, the Royal Navy remained dominant</li>
+                    </ul>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>The Treaty of Paris is a natural endpoint for the course — but make sure you understand it as BOTH an ending and a beginning. It marked the birth of the USA but also the beginning of a new phase in British imperial history, with attention shifting to India and the Pacific.</p>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "What were the western boundaries of the new United States?",
+                        options: ["The Appalachian Mountains", "The Mississippi River", "The Pacific Ocean", "The Rocky Mountains"],
+                        correct: 1
+                    }
+                ]
+            },
+            24: {
+                title: "Legacy: The Impact on Britain & the Wider Empire",
+                period: "1783 & beyond",
+                region: "Global",
+                category: "Colonial Legacy",
+                content: `
+                    <h3>Impact on Britain</h3>
+                    <ul>
+                        <li>Loss of America was a <strong>national humiliation</strong> — Lord North's government fell</li>
+                        <li>Led to soul-searching about <strong>how to govern an empire</strong></li>
+                        <li>Britain learned to be <strong>more flexible</strong> with settler colonies (eventually granting self-government to Canada, Australia, etc.)</li>
+                        <li>The war debt contributed to ongoing <strong>financial pressures</strong></li>
+                    </ul>
+
+                    <h3>Impact on the Caribbean</h3>
+                    <ul>
+                        <li>The Caribbean became <strong>even more important</strong> to Britain after losing America</li>
+                        <li>Sugar islands remained <strong>hugely profitable</strong></li>
+                        <li>The loss of American colonies disrupted <strong>food supplies</strong> to the Caribbean — leading to famines among enslaved populations</li>
+                        <li>The revolution's ideas about liberty eventually contributed to the <strong>abolitionist movement</strong></li>
+                    </ul>
+
+                    <h3>Impact on Canada</h3>
+                    <ul>
+                        <li>Tens of thousands of <strong>Loyalist refugees</strong> settled in Canada</li>
+                        <li>This created English-speaking populations in <strong>Nova Scotia, New Brunswick, and Ontario</strong></li>
+                        <li>Canada became a crucial part of the <strong>remaining British Empire</strong></li>
+                        <li>Britain was careful to allow more <strong>self-governance</strong> to prevent another revolution</li>
+                    </ul>
+
+                    <h3>Impact on Native Americans</h3>
+                    <ul>
+                        <li>The <strong>worst outcome</strong> — the Proclamation Line was gone; American expansion was unstoppable</li>
+                        <li>Britain had ceded their territories to America <strong>without consulting them</strong></li>
+                        <li>Decades of displacement, violence, and treaty-breaking followed</li>
+                    </ul>
+
+                    <h3>The "Second British Empire"</h3>
+                    <ul>
+                        <li>After 1783, British imperial attention shifted to <strong>India, Southeast Asia, Australia, and Africa</strong></li>
+                        <li>The <strong>East India Company</strong> expanded its control over the Indian subcontinent</li>
+                        <li><strong>Australia</strong> — first settled as a penal colony in 1788 (partly because convicts could no longer be sent to America)</li>
+                        <li>The loss of America didn't end the British Empire — it <strong>redirected</strong> it</li>
+                    </ul>
+
+                    <h3>Global Legacy of the American Revolution</h3>
+                    <ul>
+                        <li>Inspired the <strong>French Revolution (1789)</strong> and revolutions across Latin America</li>
+                        <li>Demonstrated that a colonial people could <strong>successfully rebel</strong> against a European empire</li>
+                        <li>The ideas of the Declaration of Independence influenced <strong>democratic movements worldwide</strong></li>
+                        <li>But the contradictions — slavery, Native dispossession, women's exclusion — would take generations to address</li>
+                    </ul>
+
+                    <div class="exam-tip">
+                        <h4>📝 Exam Tip</h4>
+                        <p>For a strong conclusion to any essay on British America, consider the LEGACY. The revolution didn't just create the USA — it reshaped the British Empire, influenced global politics, and raised questions about liberty and equality that are still being debated today.</p>
+                    </div>
+                `,
+                quiz: [
+                    {
+                        question: "How did losing America affect the British Empire?",
+                        options: ["It collapsed entirely", "It redirected imperial attention toward India, Australia, and Africa — creating a 'Second British Empire'", "Britain immediately conquered America again", "It had no significant impact"],
+                        correct: 1
+                    }
+                ]
+            }
+        };
+
+        // State management
+        let currentTimeline = 'all';
+        let currentCategory = 'all';
+        let completedLessons = JSON.parse(localStorage.getItem('completedLessons') || '[]');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProgress();
+            markCompletedCards();
+            initScrollAnimations();
+        });
+
+        // Scroll progress bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+
+            // Navbar scroll effect
+            const navbar = document.getElementById('navbar');
+            if (scrollTop > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll animations
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Mobile menu
+        function toggleMenu() {
+            document.getElementById('navbar').classList.toggle('menu-open');
+        }
+
+        function closeMenu() {
+            document.getElementById('navbar').classList.remove('menu-open');
+        }
+
+        // Filter by timeline
+        function filterTimeline(period) {
+            currentTimeline = period;
+            document.querySelectorAll('.timeline-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            applyFilters();
+        }
+
+        // Filter by category
+        function filterCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            applyFilters();
+        }
+
+        // Filter by region
+        function filterByRegion(region) {
+            document.querySelectorAll('.lesson-card').forEach(card => {
+                const cardRegion = card.getAttribute('data-region');
+                if (cardRegion && cardRegion.includes(region)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+            // Scroll to lessons
+            document.getElementById('lessons').scrollIntoView({ behavior: 'smooth' });
+            // Reset filters visual
+            document.querySelectorAll('.timeline-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+        }
+
+        // Apply combined filters
+        function applyFilters() {
+            const cards = document.querySelectorAll('.lesson-card');
+            cards.forEach(card => {
+                const matchTimeline = currentTimeline === 'all' || card.getAttribute('data-period') === currentTimeline;
+                const matchCategory = currentCategory === 'all' || card.getAttribute('data-category') === currentCategory;
+
+                if (matchTimeline && matchCategory) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Search
+        function searchLessons() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.lesson-card');
+
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (query === '' || text.includes(query)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Open lesson modal
+        function openLesson(lessonNum) {
+            const lesson = lessonData[lessonNum];
+            if (!lesson) return;
+
+            let html = `
+                <h2>${lesson.title}</h2>
+                <div class="modal-meta">
+                    <span>📅 ${lesson.period}</span>
+                    <span>🌍 ${lesson.region}</span>
+                    <span>📂 ${lesson.category}</span>
+                    <span>📖 Lesson ${lessonNum} of 24</span>
+                </div>
+                <div class="modal-body">
+                    ${lesson.content}
+                </div>
+            `;
+
+            if (lesson.quiz && lesson.quiz.length > 0) {
+                html += `<div class="quiz-section"><h3>🧠 Check Your Understanding</h3>`;
+                lesson.quiz.forEach((q, i) => {
+                    html += `<div class="quiz-question">
+                        <p>${i + 1}. ${q.question}</p>
+                        <div class="quiz-options">`;
+                    q.options.forEach((opt, j) => {
+                        html += `<div class="quiz-option" onclick="checkAnswer(this, ${j}, ${q.correct})">${opt}</div>`;
+                    });
+                    html += `</div></div>`;
+                });
+                html += `</div>`;
+            }
+
+            html += `<div style="text-align: center; margin-top: 30px;">
+                <button class="btn-primary" onclick="markComplete(${lessonNum})" style="font-family: 'Inter', sans-serif; border: none;">
+                    ${completedLessons.includes(lessonNum) ? '✓ Completed' : 'Mark as Complete ✓'}
+                </button>
+            </div>`;
+
+            document.getElementById('modalBody').innerHTML = html;
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close lesson modal
+        function closeLesson(e) {
+            if (e && e.target !== document.getElementById('modalOverlay')) return;
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('modalOverlay').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Quiz
+        function checkAnswer(el, selected, correct) {
+            const options = el.parentElement.querySelectorAll('.quiz-option');
+            options.forEach((opt, i) => {
+                opt.style.pointerEvents = 'none';
+                if (i === correct) opt.classList.add('correct');
+                if (i === selected && i !== correct) opt.classList.add('incorrect');
+            });
+        }
+
+        // Progress tracking
+        function markComplete(lessonNum) {
+            if (!completedLessons.includes(lessonNum)) {
+                completedLessons.push(lessonNum);
+            }
+            localStorage.setItem('completedLessons', JSON.stringify(completedLessons));
+            updateProgress();
+            markCompletedCards();
+
+            // Update button text
+            event.target.textContent = '✓ Completed';
+        }
+
+        function markCompletedCards() {
+            document.querySelectorAll('.lesson-card').forEach(card => {
+                const lessonNum = parseInt(card.getAttribute('data-lesson'));
+                if (completedLessons.includes(lessonNum)) {
+                    card.classList.add('completed');
+                } else {
+                    card.classList.remove('completed');
+                }
+            });
+        }
+
+        function updateProgress() {
+            const completed = completedLessons.length;
+            const total = 24;
+            const percent = Math.round((completed / total) * 100);
+
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('remainingCount').textContent = total - completed;
+            document.getElementById('percentComplete').textContent = percent + '%';
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress?')) {
+                completedLessons = [];
+                localStorage.setItem('completedLessons', JSON.stringify(completedLessons));
+                updateProgress();
+                markCompletedCards();
+            }
+        }
+
+        // Smooth scroll
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Nav link smooth scroll
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = link.getAttribute('href').substring(1);
+                document.getElementById(target).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
